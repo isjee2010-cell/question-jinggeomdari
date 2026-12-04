@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>사용 설명서 · 질문 징검다리</title>
+<meta name="description" content="질문 징검다리 사용 설명서: 성취기준 찾기, 칠판과 3단 비계, 발문 카드 읽는 법, 오늘 쓸 질문, 발표 모드, 인쇄, AI 프롬프트 만들기 (made by 강원고 지쌤)">
+<meta property="og:title" content="질문 징검다리 사용 설명서">
+<meta property="og:description" content="2022 개정 수학과 10과목 성취기준별 발문 웹앱 사용법 (made by 강원고 지쌤)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 32'%3E%3Cellipse cx='9' cy='24' rx='7' ry='4.5' fill='%231f3d33'/%3E%3Cellipse cx='24' cy='17' rx='7' ry='4.5' fill='%233f6b58'/%3E%3Cellipse cx='39' cy='10' rx='7' ry='4.5' fill='%23f2c94c'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@500;800&family=Gowun+Batang:wght@400;700&family=IBM+Plex+Sans+KR:wght@400;600&display=swap">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fbfaf6,#101815);--ink:light-dark(#1b211e,#e9eee9);--mute:light-dark(#5b665f,#9fb0a6);
+--line:light-dark(#e2e1d8,#24332d);--card:light-dark(#ffffff,#16211d);--board:light-dark(#1f3d33,#183128);
+--chalk:#f3efe2;--yellow:#f2c94c;--soft:light-dark(#eef3ef,#1b2a24);--acc:light-dark(#b45309,#f2c94c);--mark:light-dark(#fde9a8,#5a4a12)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 "IBM Plex Sans KR",system-ui,sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+a{color:inherit}
+a:focus-visible,button:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar .in{max-width:860px;margin:0 auto;padding:10px 20px;display:flex;align-items:center;gap:12px}
+.bar .t{font:800 17px "Gothic A1",sans-serif;display:flex;align-items:center;gap:8px;flex:1;min-width:0}
+.bar .t span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.logo{width:34px;height:23px;flex:none}.logo ellipse:first-child{fill:light-dark(#1f3d33,#9fc4b2)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 14px "IBM Plex Sans KR",sans-serif;text-decoration:none;white-space:nowrap;cursor:pointer}
+.btn.pri{background:var(--board);color:var(--chalk);border-color:var(--board)}
+main{max-width:860px;margin:0 auto;padding:8px 20px 60px}
+.hero{background:var(--board);color:var(--chalk);border-radius:18px;padding:clamp(20px,4vw,36px);margin:20px 0 24px}
+.hero h1{font:800 clamp(26px,4.4vw,38px)/1.25 "Gothic A1",sans-serif;margin:0 0 10px;color:var(--yellow)}
+.hero p{margin:0;font-size:16.5px}
+.hero .meta{margin-top:12px;font-size:13px;opacity:.85}
+h2{font:800 clamp(21px,3vw,26px)/1.35 "Gothic A1",sans-serif;margin:48px 0 12px;padding-top:10px;border-top:2px solid var(--line)}
+h2 .no{display:inline-block;min-width:1.6em;color:var(--acc)}
+h3{font:800 18px/1.4 "Gothic A1",sans-serif;margin:26px 0 8px}
+p{margin:0 0 12px}
+ul,ol{margin:0 0 14px;padding-left:1.4em}
+li{margin:4px 0}
+.toc{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.toc b{display:block;font:800 15px "Gothic A1",sans-serif;margin-bottom:6px}
+.toc ol{columns:2 240px;column-gap:28px;margin:0;padding-left:1.5em}
+.toc li{break-inside:avoid;margin:3px 0}
+.toc a{text-decoration:none}.toc a:hover{text-decoration:underline}
+.steps{counter-reset:s;list-style:none;padding:0;display:grid;gap:10px}
+.steps li{counter-increment:s;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px 12px 54px;position:relative;margin:0}
+.steps li::before{content:counter(s);position:absolute;left:14px;top:12px;width:28px;height:28px;border-radius:50%;background:var(--yellow);color:#1b211e;font:800 15px/28px "Gothic A1",sans-serif;text-align:center}
+figure{margin:16px 0 22px}
+figure img{display:block;max-width:100%;height:auto;border:1px solid var(--line);border-radius:12px;background:#fff;box-shadow:0 8px 24px -18px rgba(0,0,0,.45)}
+figure.narrow img{max-width:min(100%,380px)}
+figure.mid img{max-width:min(100%,560px)}
+figcaption{font-size:13.5px;color:var(--mute);margin-top:8px}
+table{width:100%;border-collapse:collapse;margin:8px 0 16px;font-size:15px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:var(--soft);font-weight:600;white-space:nowrap}
+.k{display:inline-block;font-size:13px;font-weight:600;padding:1px 8px;border-radius:6px;background:var(--soft);white-space:nowrap}
+.k.y{background:var(--yellow);color:#1b211e}
+.k.b{background:var(--board);color:var(--chalk)}
+.tip{background:var(--soft);border-left:4px solid var(--board);border-radius:8px;padding:10px 14px;margin:12px 0 16px;font-size:15px}
+.warn{background:light-dark(#fff7e0,#2a2410);border-left:4px solid var(--yellow);border-radius:8px;padding:10px 14px;margin:12px 0 16px;font-size:15px}
+.q{font-family:"Gowun Batang",serif}
+dl.faq dt{font-weight:600;margin-top:16px}
+dl.faq dd{margin:4px 0 0;color:var(--ink)}
+footer{border-top:1px solid var(--line);margin-top:48px;padding-top:16px;font-size:14px;color:var(--mute)}
+.top{position:fixed;right:16px;bottom:16px;z-index:6;width:44px;height:44px;border-radius:50%;padding:0;box-shadow:0 6px 18px -8px rgba(0,0,0,.4)}
+@media (max-width:560px){body{font-size:15.5px}.bar .in{padding:8px 14px}main{padding:4px 14px 50px}th{white-space:normal}.bar .btn.hide-s{display:none}}
+@media print{.bar,.top{display:none}body{background:#fff;color:#000}.hero{background:#fff;color:#000;border:2px solid #000}.hero h1{color:#000}h2{break-after:avoid}figure{break-inside:avoid}figure img{box-shadow:none;max-height:9cm;width:auto}a{text-decoration:none}}
+</style>
+</head>
+<body>
+<header class="bar"><div class="in">
+  <a class="t" href="index.html" style="text-decoration:none"><svg class="logo" viewBox="0 0 48 32" aria-hidden="true"><ellipse cx="9" cy="24" rx="7" ry="4.5" fill="#1f3d33"/><ellipse cx="24" cy="17" rx="7" ry="4.5" fill="#3f6b58"/><ellipse cx="39" cy="10" rx="7" ry="4.5" fill="#f2c94c"/></svg><span>질문 징검다리 사용 설명서</span></a>
+  <button class="btn hide-s" onclick="window.print()">인쇄</button>
+  <a class="btn pri" id="back" href="index.html">앱으로 돌아가기</a>
+</div></header>
+
+<main>
+<section class="hero">
+  <h1>질문 징검다리 사용 설명서</h1>
+  <p>질문 징검다리는 2022 개정 수학과 10과목의 성취기준 178개마다 도입·전개·정리 발문 1,463개와 3단 비계, 되묻기, 최소 성취수준 기초 질문, 교육과정 근거를 모아 둔 교사용 웹앱입니다. 가입이나 설치 없이 주소만 열면 PC, 태블릿, 휴대폰에서 바로 쓸 수 있습니다.</p>
+  <p class="meta">질문 징검다리 v1.0 · 2026년 12월 · made by 강원고 지쌤</p>
+</section>
+
+<nav class="toc" aria-label="목차"><b>목차</b><ol>
+  <li><a href="#start">3분 만에 시작하기</a></li>
+  <li><a href="#screen">화면 한눈에 보기</a></li>
+  <li><a href="#find">성취기준 찾기</a></li>
+  <li><a href="#tabs">보기 탭</a></li>
+  <li><a href="#board">칠판과 3단 비계</a></li>
+  <li><a href="#design">설계 카드</a></li>
+  <li><a href="#card">발문 카드 읽는 법</a></li>
+  <li><a href="#hinge">점검 문항</a></li>
+  <li><a href="#timer">기다림 타이머</a></li>
+  <li><a href="#basic">최소 성취수준 기초 질문</a></li>
+  <li><a href="#side">교육과정 근거와 메모</a></li>
+  <li><a href="#prompt">AI 프롬프트 만들기</a></li>
+  <li><a href="#basket">오늘 쓸 질문</a></li>
+  <li><a href="#present">발표 모드</a></li>
+  <li><a href="#print">인쇄용 발문 계획</a></li>
+  <li><a href="#settings">설정</a></li>
+  <li><a href="#mobile">휴대폰·태블릿에서 쓰기</a></li>
+  <li><a href="#faq">자주 묻는 질문</a></li>
+  <li><a href="#source">출처와 만든 사람</a></li>
+</ol></nav>
+
+<h2 id="start"><span class="no">1</span>3분 만에 시작하기</h2>
+<p>수업 하나를 준비하는 기본 흐름은 세 단계입니다.</p>
+<ol class="steps">
+  <li><b>성취기준 고르기</b> — 오른쪽 위 <span class="k b">단원·검색</span>을 눌러 과목과 단원을 고르거나 낱말로 검색합니다.</li>
+  <li><b>칠판으로 수업 열기</b> — 칠판의 핵심 질문을 던지고, 막힌 학생에게는 <span class="k y">막혔을 때: 1단 열기</span>를 한 칸씩 누릅니다.</li>
+  <li><b>오늘 쓸 질문 모으기</b> — 쓸 질문 카드의 <span class="k">담기</span>를 눌러 모은 뒤, <span class="k b">오늘 쓸 질문</span>에서 발표 모드로 띄우거나 인쇄합니다.</li>
+</ol>
+<div class="tip">처음 열면 ‘둘러보기’가 8단계로 화면을 안내합니다. 다시 보고 싶으면 오른쪽 위 <b>설정 → 둘러보기</b>를 누릅니다.</div>
+
+<h2 id="screen"><span class="no">2</span>화면 한눈에 보기</h2>
+<figure><img src="manual/01-overview.webp" width="1200" height="769" alt="질문 징검다리 첫 화면. 위에 제목과 설정, 그 아래 이전·다음 단추와 보기 탭, 가운데 초록색 칠판" loading="lazy"><figcaption>미적분Ⅰ [12미적Ⅰ-02-07]을 연 화면입니다.</figcaption></figure>
+<table>
+  <tr><th>자리</th><th>하는 일</th></tr>
+  <tr><td>맨 위</td><td>지금 과목 이름과 <b>설정</b>(글자 크기, 둘러보기, 태그 읽는 법, 메모 모아 복사, 사용 설명서)</td></tr>
+  <tr><td>위치 줄</td><td><b>‹ 이전 · 다음 ›</b>으로 성취기준을 차례로 넘기고, 가운데에 지금 성취기준의 단원과 차시 제목이 보입니다. <b>단원·검색</b>으로 다른 성취기준을 찾습니다.</td></tr>
+  <tr><td>보기 탭</td><td>화면에 남길 부분을 고릅니다. 오른쪽에 <b>모두 펼치기 · 모두 접기</b>와 <b>오늘 쓸 질문</b>이 있습니다.</td></tr>
+  <tr><td>칠판</td><td>큰 질문, 성취기준 원문, 핵심 질문, 3단 비계</td></tr>
+  <tr><td>본문</td><td>설계 카드, 도입·전개·정리 발문 카드, 최소 성취수준 기초 질문</td></tr>
+  <tr><td>근거</td><td>교육과정 원문, 해설, 고려 사항, 용어와 기호, 메모. 넓은 화면에서는 오른쪽, 좁은 화면에서는 맨 아래에 있습니다.</td></tr>
+</table>
+
+<h2 id="find"><span class="no">3</span>성취기준 찾기</h2>
+<figure><img src="manual/02-finder.webp" width="1200" height="302" alt="단원 찾기 창. 과목, 대단원, 중단원 선택 상자와 검색창. 접선으로 검색한 결과가 한 개 보인다" loading="lazy"><figcaption>‘접선’으로 검색한 모습입니다. 검색어는 노란색으로 표시됩니다.</figcaption></figure>
+<ul>
+  <li><b>과목 · 대단원 · 중단원</b>을 차례로 고르면 그 범위의 성취기준이 목록으로 나옵니다.</li>
+  <li><b>검색창</b>은 성취기준 문장, 차시 제목, 단원 이름, 차시 일반화에서 찾습니다. 수식 기호는 빼고 낱말로 찾으면 잘 걸립니다.</li>
+  <li><b>발문까지</b>에 표시하면 발문, 비계, 기초 질문 내용까지 찾습니다.</li>
+  <li>목록에서 성취기준을 누르면 그 화면으로 이동하고 찾기 창은 접힙니다. 노란 점이 붙은 성취기준에는 메모가 있습니다.</li>
+  <li>지금 보고 있는 성취기준은 주소 끝에 <code>#s0207</code>처럼 표시됩니다. 이 주소를 그대로 보내면 받은 사람도 같은 성취기준을 엽니다.</li>
+</ul>
+<table>
+  <tr><th>과목</th><th>주소 표시 예</th><th>과목</th><th>주소 표시 예</th></tr>
+  <tr><td>공통수학1</td><td><code>#ca0101</code></td><td>확률과 통계</td><td><code>#ps0101</code></td></tr>
+  <tr><td>공통수학2</td><td><code>#cb0101</code></td><td>경제 수학</td><td><code>#em0101</code></td></tr>
+  <tr><td>대수</td><td><code>#al0101</code></td><td>인공지능 수학</td><td><code>#ai0101</code></td></tr>
+  <tr><td>미적분Ⅰ</td><td><code>#s0101</code></td><td>실용 통계</td><td><code>#pt0101</code></td></tr>
+  <tr><td>미적분Ⅱ</td><td><code>#cc0101</code></td><td>수학과 문화</td><td><code>#mc0101</code></td></tr>
+</table>
+<p>숫자 네 자리는 성취기준 코드의 끝 두 묶음입니다. 예를 들어 [12미적Ⅰ-02-07]은 <code>#s0207</code>입니다.</p>
+
+<h2 id="tabs"><span class="no">4</span>보기 탭</h2>
+<p>탭을 누르면 그 부분만 화면에 남습니다. 다시 모두 보려면 <b>전체</b>를 누릅니다. 탭 옆의 숫자는 그 단계의 발문 수입니다.</p>
+<table>
+  <tr><th>탭</th><th>보이는 것</th><th>이럴 때 씁니다</th></tr>
+  <tr><td>전체</td><td>모든 부분</td><td>수업 전체를 훑어볼 때</td></tr>
+  <tr><td>칠판</td><td>큰 질문, 핵심 질문, 3단 비계</td><td>TV나 전자칠판에 판서처럼 띄울 때</td></tr>
+  <tr><td>설계</td><td>핵심 아이디어, 일반화, 선행조직자</td><td>차시 목표와 흐름을 잡을 때</td></tr>
+  <tr><td>도입 · 전개 · 정리</td><td>그 단계의 발문 카드</td><td>단계별로 발문을 고를 때</td></tr>
+  <tr><td>기초 질문</td><td>최소 성취수준 기초 질문</td><td>보충 지도나 예방지도를 할 때</td></tr>
+  <tr><td>근거</td><td>교육과정 근거와 메모</td><td>범위를 확인하거나 메모를 남길 때</td></tr>
+</table>
+<p><b>모두 펼치기</b>는 접혀 있는 그림, 예상 반응, 되묻기를 한 번에 엽니다. <b>모두 접기</b>는 다시 닫습니다.</p>
+
+<h2 id="board"><span class="no">5</span>칠판과 3단 비계</h2>
+<figure><img src="manual/03-board.webp" width="1200" height="737" alt="초록색 칠판. 맨 위 큰 질문, 성취기준 원문, 차시 제목, 핵심 질문, 그리고 1단과 2단 비계가 열린 모습" loading="lazy"><figcaption>비계를 2단까지 연 칠판입니다.</figcaption></figure>
+<ul>
+  <li><b>큰 질문</b>(칠판 맨 위): 영역의 핵심 아이디어를 학생에게 묻는 질문으로 바꾼 것입니다. 단원 내내 칠판에 두고, 차시마다 정리에서 답을 하나씩 보탭니다.</li>
+  <li><b>성취기준 원문</b>과 <b>차시 제목</b>, 그리고 이 차시에서 학생이 직접 추론해야 할 <b>핵심 질문</b>이 있습니다.</li>
+  <li><b>기다림 칩</b>을 누르면 타이머가 켜지고, <b>그림 보기</b>를 누르면 그래프가 펼쳐집니다.</li>
+</ul>
+<h3>3단 비계 쓰는 법</h3>
+<p>핵심 질문에 학생이 막히면 <span class="k y">막혔을 때: 1단 열기</span>를 누릅니다. 한 번에 한 칸씩만 열립니다.</p>
+<table>
+  <tr><th>칸</th><th>하는 일</th></tr>
+  <tr><td>1단 · 넓게 다시 묻기</td><td>같은 질문을 다른 말로 넓게 다시 묻습니다.</td></tr>
+  <tr><td>2단 · 범위 좁히기</td><td>생각할 범위를 좁혀 줍니다.</td></tr>
+  <tr><td>3단 · 구체적 단서</td><td>구체적인 단서를 줍니다. 필요하면 그림이 함께 나옵니다.</td></tr>
+  <tr><td>돌아가기</td><td>원래 질문으로 돌아가 학생이 스스로 답하게 합니다.</td></tr>
+</table>
+<div class="tip">학생이 풀리면 남은 칸을 열지 말고 바로 ‘돌아가기’로 원래 질문을 다시 물으세요. 비계가 답을 대신 말해 주지 않도록 만들어 두었습니다. <b>처음 질문으로</b>를 누르면 열린 칸이 모두 닫힙니다.</div>
+
+<h2 id="design"><span class="no">6</span>설계 카드</h2>
+<p>칠판 아래의 설계 카드는 이 차시를 어떻게 짰는지 보여 줍니다.</p>
+<ul>
+  <li><b>핵심 아이디어</b>: 교육과정 내용 체계의 문장입니다. 형광으로 칠한 부분이 이 차시가 맡는 몫입니다.</li>
+  <li><b>이 차시의 일반화</b>: 수업이 끝날 때 학생이 한 문장으로 말할 수 있어야 할 내용입니다.</li>
+  <li><b>학생이 직접 해야 할 추론</b>: 비계나 설명이 대신하지 않아야 할 부분입니다.</li>
+  <li><b>선행조직자</b>: 새 내용보다 먼저 제시하는 큰 틀입니다. 처음 배우는 내용에는 <span class="k">설명형</span>, 이미 아는 것과 비슷한 내용에는 <span class="k">비교형</span>을 씁니다.</li>
+  <li><b>준비</b>와 <b>주의</b>: 수업에 필요한 도구와 지도할 때 조심할 점입니다.</li>
+</ul>
+
+<h2 id="card"><span class="no">7</span>발문 카드 읽는 법</h2>
+<figure><img src="manual/04-card.webp" width="1074" height="788" alt="핵심 탐구 발문 카드. 역할 배지, 핵심 아이디어 칩, 질문, 기다림 칩과 태그, 그림 보기, 예상 반응, 오개념이 나오면 되묻기, 핵심 아이디어로 잇기" loading="lazy"><figcaption>‘오개념이 나오면 · 되묻기’를 펼친 핵심 탐구 카드입니다.</figcaption></figure>
+<table>
+  <tr><th>부분</th><th>뜻</th></tr>
+  <tr><td>역할 배지</td><td>이 질문이 수업에서 맡는 역할입니다(선행지식 활성화, 예측·인지 갈등, 핵심 탐구, 점검, 일반화, 전이, 성찰·가치, 큰 질문 잇기 등). 옆에 근거가 된 이론이 적혀 있습니다.</td></tr>
+  <tr><td>핵심 아이디어 칩</td><td>이 질문이 향하는 핵심 아이디어 구절입니다.</td></tr>
+  <tr><td>기다림 칩</td><td>질문 뒤 기다릴 시간과 응답 방식입니다. 누르면 타이머가 켜집니다(<a href="#timer">9번</a>).</td></tr>
+  <tr><td>태그</td><td>질문 종류(사실적·개념적·논쟁적), 소크라테스식 질문 유형(명료화·가정·근거·관점·함의 등), 내용 체계 범주(지식·이해·과정·기능·가치·태도)입니다.</td></tr>
+  <tr><td>그림 보기</td><td>식에서 직접 그린 그래프나 그림입니다. 슬라이더가 있는 그림은 움직이며 값을 바꿔 볼 수 있습니다.</td></tr>
+  <tr><td>예상 반응</td><td>학생에게서 나올 만한 답입니다.</td></tr>
+  <tr><td>오개념이 나오면 · 되묻기</td><td>학생이 오개념을 말했을 때 ‘틀렸다’ 대신 그 주장을 따라가게 해 스스로 모순을 찾게 하는 질문입니다.</td></tr>
+  <tr><td>핵심 아이디어로 잇기</td><td>이 질문 하나만 골라 써도, 학생이 답한 뒤 이 한마디를 물으면 핵심 아이디어로 모입니다.</td></tr>
+  <tr><td>담기</td><td>오늘 쓸 질문에 넣습니다(<a href="#basket">13번</a>).</td></tr>
+</table>
+<div class="tip">배지나 태그 위에 마우스를 올리면(휴대폰에서는 누르면) 짧은 설명 말풍선이 뜹니다. 전체 설명은 <b>설정 → 태그 읽는 법</b>에 있습니다.</div>
+
+<h2 id="hinge"><span class="no">8</span>점검 문항</h2>
+<figure class="mid"><img src="manual/05-hinge.webp" width="1074" height="828" alt="점검 문항 카드. 네 선지와 정답 표시, 각 오답의 이유와 되묻기" loading="lazy"><figcaption>‘정답과 되묻기 보기’를 누른 점검 문항입니다.</figcaption></figure>
+<p>전개 중간의 <span class="k">점검(hinge)</span> 카드는 다음으로 넘어가기 전에 꼭 확인할 개념을 묻는 선택형 질문입니다. 학생 모두가 손가락이나 미니 화이트보드로 동시에 답하게 하면 반 전체의 이해를 한눈에 볼 수 있습니다.</p>
+<p><b>정답과 되묻기 보기</b>를 누르면 정답에 ✓, 오답에 ✕가 붙고, 오답마다 그 답을 고른 이유와 되물을 질문이 나옵니다. 많이 나온 오답의 되묻기를 그대로 쓰면 됩니다.</p>
+
+<h2 id="timer"><span class="no">9</span>기다림 타이머</h2>
+<figure class="narrow"><img src="manual/06-timer.webp" width="300" height="339" alt="원형 기다림 타이머. 남은 초와 생각하는 시간 문구, 멈춤·다시·닫기 단추" loading="lazy"><figcaption>화면 오른쪽 아래에 뜨는 타이머입니다.</figcaption></figure>
+<p>카드의 <span class="k">기다림 30초 · 짝 후 지명</span> 같은 칩을 누르면 타이머가 켜집니다. <b>멈춤 · 다시 · 닫기</b>로 조절하고, 시간이 끝나면 응답 방식에 맞춰 다음 행동을 알려 줍니다.</p>
+<table>
+  <tr><th>응답 방식</th><th>시간이 끝나면</th></tr>
+  <tr><td>동시 응답</td><td>모두 함께 답을 보여 줍니다.</td></tr>
+  <tr><td>멈춤 후 지명</td><td>한 학생을 지명합니다.</td></tr>
+  <tr><td>짝 후 지명</td><td>짝과 이야기한 뒤 지명합니다.</td></tr>
+  <tr><td>쓰기 후 공유</td><td>쓴 것을 나눕니다.</td></tr>
+  <tr><td>개별 응답</td><td>각자 답합니다.</td></tr>
+</table>
+<p>학생이 답한 뒤에도 3초쯤 멈춘 다음 반응하면 더 깊은 답이 나옵니다.</p>
+
+<h2 id="basic"><span class="no">10</span>최소 성취수준 기초 질문</h2>
+<figure class="mid"><img src="manual/07-basic.webp" width="1074" height="1241" alt="최소 성취수준 기초 질문 카드. 질문, 그래프, 힌트 1, 힌트 하나 보기 단추, 기대 반응, 출처" loading="lazy"><figcaption>힌트를 하나 연 기초 질문입니다.</figcaption></figure>
+<ul>
+  <li>성취기준을 낮추지 않고 가장 단순한 경우에서 시작하는 입구 질문입니다. 최소 성취수준에 이르지 못할 우려가 있는 학생의 보충 지도나 예방지도에 씁니다.</li>
+  <li><b>힌트 하나 보기</b>를 누를 때마다 힌트가 한 개씩 나옵니다.</li>
+  <li><b>기대 반응</b>을 펼치면 학생이 도달해야 할 답이 보입니다.</li>
+  <li>공통수학1·2는 2026학년도에도 최소 성취수준 보장지도의 직접 대상이고, 선택 과목은 예방지도와 형성평가 지침으로 읽습니다. 과목별 안내는 화면 맨 아래에 있습니다.</li>
+</ul>
+
+<h2 id="side"><span class="no">11</span>교육과정 근거와 메모</h2>
+<figure class="mid"><img src="manual/08-side.webp" width="1134" height="1235" alt="교육과정 근거 화면. 출처, 성취기준 원문, AI 프롬프트 만들기 단추, 적용 시 고려 사항, 용어와 기호, 메모 칸" loading="lazy"><figcaption>‘근거’ 탭을 연 모습입니다.</figcaption></figure>
+<ul>
+  <li><b>출처와 원문</b>: 교육부 고시 제2022-33호 [별책 8] 수학과 교육과정의 인쇄 쪽수와 성취기준 원문입니다.</li>
+  <li><b>성취기준 해설</b>과 <b>적용 시 고려 사항</b>: 원문 그대로 옮겼습니다. 고려 사항은 원문에 영역 단위로만 적혀 있어서, 이 성취기준과 어떻게 이어지는지는 질문 징검다리의 분석입니다.</li>
+</ul>
+<table>
+  <tr><th>배지</th><th>뜻</th></tr>
+  <tr><td><span class="k y">넘지 않기</span></td><td>해설·고려 사항의 범위 제한입니다. 발문이 이 선을 넘지 않게 했습니다.</td></tr>
+  <tr><td><span class="k">권장 방법</span></td><td>고려 사항이 권하는 지도 방법입니다.</td></tr>
+  <tr><td><span class="k">용어·기호</span></td><td>이 영역에서 쓰는 공식 용어와 기호 목록입니다.</td></tr>
+  <tr><td><span class="k">가치·태도 지도</span></td><td>가치·태도 지도에 관한 고려 사항입니다.</td></tr>
+</table>
+<h3>메모</h3>
+<p>근거 맨 아래 메모 칸에 발문에 대한 의견이나 수업 뒤 기록을 적으면 성취기준마다 따로 저장됩니다. 여러 성취기준의 메모는 <b>설정 → 메모 모아 복사</b>로 한꺼번에 가져갈 수 있습니다.</p>
+<div class="warn">메모는 지금 쓰는 기기의 이 브라우저에만 저장되고 서버로 보내지지 않습니다. 다른 기기에서는 보이지 않고, 브라우저의 사이트 데이터를 지우면 사라집니다. 중요한 메모는 ‘메모 모아 복사’로 따로 보관하세요.</div>
+
+<h2 id="prompt"><span class="no">12</span>AI 프롬프트 만들기</h2>
+<figure class="mid"><img src="manual/09-prompt.webp" width="960" height="1077" alt="교육과정 근거를 담은 AI 프롬프트 창. 부탁할 내용 선택, 우리 반 상황 입력, 발문 참고 넣기, 프롬프트 내용, 프롬프트 복사 단추" loading="lazy"><figcaption>근거 탭이나 설계 카드의 단추로 엽니다.</figcaption></figure>
+<p>이 성취기준의 원문 근거를 담은 프롬프트를 만들어, ChatGPT·Gemini·Claude 같은 생성형 AI 채팅창에 붙여 넣을 수 있습니다. 프롬프트에는 성취기준 원문, 해설, 고려 사항, 핵심 아이디어, 내용 요소, 용어·기호와 함께 “범위를 넘지 않는다”, “가상의 자료는 ‘~라고 하자’로 밝힌다” 같은 제약이 들어 있어, AI가 교육과정 밖으로 벗어나지 않게 돕습니다.</p>
+<ol>
+  <li><b>무엇을 부탁할까요</b>에서 고릅니다: 소크라테스식 발문 더 만들기, 형성평가 문항 만들기, 최소 성취수준 보장 지도 자료, 탐구 활동지 만들기, 직접 쓰기.</li>
+  <li>필요하면 <b>우리 반 상황</b>을 적습니다(예: 2학년, 그래프 해석을 어려워함).</li>
+  <li><b>이 사이트의 발문도 참고로 넣기</b>에 표시하면 지금 성취기준의 발문이 함께 들어갑니다.</li>
+  <li>아래 글은 직접 고칠 수도 있습니다. <b>프롬프트 복사</b>를 누르고 AI 채팅창에 붙여 넣습니다.</li>
+</ol>
+<div class="warn">학생 이름 같은 개인정보는 넣지 마세요. AI가 만든 결과는 원문 근거와 맞는지, 수치와 식이 맞는지 꼭 확인한 뒤 쓰세요.</div>
+
+<h2 id="basket"><span class="no">13</span>오늘 쓸 질문</h2>
+<figure class="mid"><img src="manual/10-basket.webp" width="960" height="771" alt="오늘 쓸 질문 창. 담은 질문 네 개가 순서대로 있고, 끌기 손잡이와 위아래 화살표, 빼기 단추, 아래에 발표 모드로 보기와 인쇄용 발문 계획 단추" loading="lazy"><figcaption>질문 네 개를 담은 모습입니다.</figcaption></figure>
+<ol>
+  <li>쓸 발문 카드의 <span class="k">담기</span>를 누릅니다. 다시 누르면 빠집니다(단추가 ‘담음’으로 바뀝니다).</li>
+  <li>보기 탭 오른쪽의 <span class="k b">오늘 쓸 질문</span>을 누릅니다. 숫자는 담은 질문 수입니다.</li>
+  <li><b>≡ 손잡이를 끌거나 ▲▼</b>로 수업 순서를 바꿉니다. <b>빼기</b>로 하나를 빼고, <b>모두 빼기</b> 뒤에는 <b>되돌리기</b>로 되살릴 수 있습니다.</li>
+  <li><b>발표 모드로 보기</b> 또는 <b>인쇄용 발문 계획</b>을 누릅니다.</li>
+</ol>
+<p>아무것도 담지 않으면 발표와 인쇄에 그 성취기준의 모든 발문이 도입 → 전개 → 정리 순서로 쓰입니다. 담은 목록은 성취기준마다 따로, 이 브라우저에 저장됩니다.</p>
+
+<h2 id="present"><span class="no">14</span>발표 모드</h2>
+<figure><img src="manual/11-present.webp" width="1200" height="769" alt="발표 모드 화면. 위에 큰 질문, 가운데 크게 쓴 질문과 그래프, 비계 1단, 아래에 이전 질문, 기다림 칩, 아직 막히면 2단, 잇기 질문, 다음 질문 단추" loading="lazy"><figcaption>핵심 질문에서 비계 1단을 연 발표 모드입니다.</figcaption></figure>
+<p>TV나 전자칠판에 질문을 하나씩 크게 띄웁니다. 가능하면 전체 화면으로 열립니다.</p>
+<ul>
+  <li>위에는 늘 <b>큰 질문</b>이 있고, 가운데에 지금 질문과 그림이 나옵니다.</li>
+  <li><b>이전 질문 · 다음 질문</b>으로 넘기고, 기다림 칩을 누르면 화면 안에서 타이머가 켜집니다.</li>
+  <li>핵심 질문에서는 <b>막혔을 때: 1단</b>으로 비계를, 점검 문항에서는 <b>정답 보이기</b>로 정답을, 기초 질문에서는 <b>힌트 보이기</b>로 힌트를 한 단계씩 보여 줍니다.</li>
+  <li><b>잇기 질문</b>을 누르면 핵심 아이디어로 잇는 한마디가 나옵니다.</li>
+  <li><b>발표 끝내기</b>로 원래 화면으로 돌아옵니다.</li>
+</ul>
+<div class="tip">발표 화면에는 예상 반응과 되묻기가 나오지 않습니다. 교사용 화면(노트북)에서 같은 성취기준을 열어 두거나, 인쇄용 발문 계획을 손에 들고 쓰면 편합니다.</div>
+
+<h2 id="print"><span class="no">15</span>인쇄용 발문 계획</h2>
+<figure><img src="manual/12-print.webp" width="1200" height="986" alt="인쇄용 발문 계획 미리보기. 위에 넣을 항목 체크 상자와 인쇄, 글로 복사, 닫기 단추. 아래에 차시 제목, 성취기준, 큰 질문·핵심 아이디어 표, 번호 붙은 발문" loading="lazy"><figcaption>담은 질문 네 개로 만든 발문 계획입니다.</figcaption></figure>
+<ul>
+  <li>큰 질문, 핵심 아이디어, 차시 일반화, 선행조직자와 함께 발문을 수업 순서대로 한 장에 정리합니다.</li>
+  <li>위의 체크 상자로 <b>예상 반응 · 되묻기 · 비계 · 교육과정 근거</b>를 넣을지 고릅니다. 고른 설정은 다음에도 유지됩니다.</li>
+  <li><b>인쇄</b>를 누르면 브라우저의 인쇄 창이 열립니다. 대상에서 ‘PDF로 저장’을 고르면 PDF 파일로도 저장됩니다.</li>
+  <li><b>글로 복사(한글 붙여넣기용)</b>를 누르면 발문 계획이 글로 복사되어 한글(HWP) 문서에 바로 붙여 넣을 수 있습니다. 수식은 $ 표시를 뺀 글자로 들어갑니다.</li>
+</ul>
+
+<h2 id="settings"><span class="no">16</span>설정</h2>
+<figure class="narrow"><img src="manual/13-settings.webp" width="468" height="644" alt="설정 창. 글자 크기 보통·크게·아주 크게, 도움말 둘러보기·태그 읽는 법, 메모 모아 복사" loading="lazy"><figcaption>오른쪽 위 설정 단추를 누른 모습입니다.</figcaption></figure>
+<table>
+  <tr><th>항목</th><th>하는 일</th></tr>
+  <tr><td>글자 크기</td><td>보통 · 크게 · 아주 크게 가운데 고릅니다. 교실 뒤에서 볼 때나 태블릿에서 유용합니다.</td></tr>
+  <tr><td>둘러보기</td><td>8단계 화면 안내를 다시 봅니다.</td></tr>
+  <tr><td>태그 읽는 법</td><td>배지와 태그의 뜻을 한 번에 봅니다.</td></tr>
+  <tr><td>사용 설명서</td><td>이 설명서를 엽니다.</td></tr>
+  <tr><td>메모 모아 복사</td><td>이 과목에서 적은 메모를 성취기준 코드와 함께 한꺼번에 복사합니다.</td></tr>
+</table>
+<p>화면 색은 기기의 밝은 화면·어두운 화면 설정을 따라 자동으로 바뀝니다.</p>
+
+<h2 id="mobile"><span class="no">17</span>휴대폰·태블릿에서 쓰기</h2>
+<figure class="narrow"><img src="manual/14-mobile.webp" width="585" height="1266" alt="휴대폰 화면의 질문 징검다리. 제목, 이전·다음, 단원·검색, 보기 탭, 칠판" loading="lazy"><figcaption>휴대폰에서 연 모습입니다.</figcaption></figure>
+<ul>
+  <li>보기 탭은 옆으로 밀어서 넘깁니다. 화면이 좁으면 교육과정 근거는 맨 아래에 있으니 <b>근거</b> 탭으로 바로 가세요.</li>
+  <li>배지와 태그의 설명 말풍선은 손가락으로 누르면 뜹니다.</li>
+  <li>오늘 쓸 질문의 순서는 ≡ 손잡이를 손가락으로 끌거나 ▲▼로 바꿉니다.</li>
+  <li>휴대폰 브라우저의 ‘홈 화면에 추가’를 쓰면 앱처럼 바로 열 수 있습니다.</li>
+</ul>
+
+<h2 id="faq"><span class="no">18</span>자주 묻는 질문</h2>
+<dl class="faq">
+  <dt>메모와 담은 질문은 어디에 저장되나요?</dt>
+  <dd>지금 쓰는 기기의 이 브라우저에만 저장됩니다. 서버로 보내지 않으므로 다른 기기나 다른 브라우저에서는 보이지 않고, 브라우저의 사이트 데이터를 지우면 사라집니다.</dd>
+  <dt>인쇄 단추가 보이지 않아요.</dt>
+  <dd>메신저나 다른 앱 안에서 열린 미리보기 창에서는 인쇄가 막힐 수 있습니다. 크롬, 엣지, 사파리 같은 브라우저에서 주소를 직접 열어 주세요. 그래도 안 되면 ‘글로 복사’로 한글 문서에 붙여 넣어 인쇄하세요.</dd>
+  <dt>수식이 $ 기호가 붙은 글자로 보여요.</dt>
+  <dd>새로고침해 보세요. 계속되면 다른 브라우저로 열어 주세요. 학교 인터넷에서 일부 파일이 막힌 경우에도 생길 수 있습니다.</dd>
+  <dt>인터넷이 없어도 쓸 수 있나요?</dt>
+  <dd>발문 자료와 글꼴을 인터넷에서 불러오므로 인터넷 연결이 필요합니다.</dd>
+  <dt>발문이 교육과정에 맞는지 어떻게 확인했나요?</dt>
+  <dd>성취기준, 해설, 고려 사항, 핵심 아이디어, 용어·기호는 교육부 고시 원문 PDF와 한 항목씩 대조했습니다(1,142건 대조, 불일치 0건). 발문 속 수치와 식은 검산 프로그램으로 확인했습니다. 실제 통계와 사실은 기준 연도와 발표 기관을 밝혔고, 가상의 자료는 문장에 ‘~라고 하자’ 또는 ‘가상의’로 밝혔습니다.</dd>
+  <dt>발문을 우리 반에 맞게 바꾸고 싶어요.</dt>
+  <dd>근거 탭의 ‘AI 프롬프트 만들기’에서 ‘우리 반 상황’을 적고 ‘이 사이트의 발문도 참고로 넣기’를 표시해 AI에게 바꿔 달라고 하면 편합니다. 바꾼 내용은 메모 칸에 적어 둘 수 있습니다.</dd>
+  <dt>학생에게 보여 줘도 되나요?</dt>
+  <dd>교사용으로 만들었습니다. 예상 반응과 정답이 함께 보이므로, 학생에게는 칠판 탭이나 발표 모드로 질문만 보여 주세요.</dd>
+</dl>
+
+<h2 id="source"><span class="no">19</span>출처와 만든 사람</h2>
+<ul>
+  <li>교육과정: 교육부 고시 제2022-33호 [별책 8] 수학과 교육과정(2022.12.22.)의 성취기준, 성취기준 해설, 적용 시 고려 사항, 내용 체계</li>
+  <li>최소 성취수준 기초 질문: 한국교육과정평가원 최소 성취수준 보장지도 자료의 패턴만 참고해 자체 작성(자료가 확인되지 않은 과목은 자체 작성)</li>
+  <li>그래프와 그림: 식에서 직접 계산해 그림</li>
+  <li>발문 설계 근거: 오수벨의 선행조직자, 소크라테스식 질문(Paul), 개념 기반 탐구, 기다림 시간, 형성평가의 점검 문항(Wiliam) 등</li>
+</ul>
+<footer>made by 강원고 지쌤 · 질문 징검다리 v1.0 · <a href="index.html">앱 열기</a></footer>
+</main>
+<a class="btn top" href="#" aria-label="맨 위로">↑</a>
+<script>
+// 앱에서 들어왔으면 '앱으로 돌아가기'가 보던 성취기준으로 돌아가게 한다
+(function(){var b=document.getElementById('back');try{var r=document.referrer;if(r&&new URL(r).origin===location.origin&&/\/(index\.html)?(#.*)?$/.test(new URL(r).pathname+new URL(r).hash)){b.addEventListener('click',function(e){e.preventDefault();history.back()})}}catch(e){}})();
+</script>
+</body>
+</html>

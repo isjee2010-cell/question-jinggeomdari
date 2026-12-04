@@ -1,0 +1,22 @@
+# 질문 징검다리 — Netlify 배포 설정
+# 빌드 없이 site 폴더를 그대로 올린다. data/*.json은 tools/build.py로 미리 만들어 커밋해 둔다.
+[build]
+  publish = "site"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+
+# 발문 데이터는 고칠 때마다 바로 보이도록 짧게 캐시
+[[headers]]
+  for = "/data/*"
+  [headers.values]
+    Cache-Control = "public, max-age=300, must-revalidate"
+
+# KaTeX 글꼴·스크립트는 바뀌지 않으므로 길게 캐시
+[[headers]]
+  for = "/vendor/*"
+  [headers.values]
+    Cache-Control = "public, max-age=2592000"

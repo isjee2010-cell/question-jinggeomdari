@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>질문 징검다리</title>
+<meta name="description" content="2022 개정 수학과 성취기준별 도입·전개·정리 소크라테스식 발문, 비계 사다리, 기초 질문, 교육과정 근거를 모은 교사용 웹앱 (made by 강원고 지쌤)">
+<meta property="og:title" content="질문 징검다리">
+<meta property="og:description" content="2022 개정 수학과 10과목 성취기준별 소크라테스식 발문과 비계 (made by 강원고 지쌤)">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 32'%3E%3Cellipse cx='9' cy='24' rx='7' ry='4.5' fill='%231f3d33'/%3E%3Cellipse cx='24' cy='17' rx='7' ry='4.5' fill='%233f6b58'/%3E%3Cellipse cx='39' cy='10' rx='7' ry='4.5' fill='%23f2c94c'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="vendor/katex/katex.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@500;800&family=Gowun+Batang:wght@400;700&family=IBM+Plex+Sans+KR:wght@400;600&display=swap">
+<style>
+/* VOICE: 교사용 작업 도구 — 차분하고 정확하게, 판서처럼 또렷하게
+   IDEA: 칠판과 수업 노트 — 큰 질문과 핵심 질문은 칠판 위 판서, 근거는 노트 여백의 메모
+   PICTURE: 칠판 맨 위에 영역의 큰 질문, 가운데 핵심 질문과 그래프, 그 아래 비계 사다리가 한 칸씩 열린다
+   COLOUR and TYPE: 종이 흰 바탕 · 칠판 초록 · 분필 노랑 강조 / Gothic A1 제목, IBM Plex Sans KR 본문, Gowun Batang 질문
+   LAYOUT: 위 성취기준 줄, 칠판, 도입·전개·정리 흐름, 오른쪽(좁으면 아래) 교육과정 근거 */
+:root{color-scheme:light dark;
+--bg:light-dark(#fbfaf6,#101815);--ink:light-dark(#1b211e,#e9eee9);--mute:light-dark(#5b665f,#9fb0a6);
+--line:light-dark(#e2e1d8,#24332d);--card:light-dark(#ffffff,#16211d);
+--board:light-dark(#1f3d33,#183128);--chalk:#f3efe2;--yellow:#f2c94c;--red:light-dark(#b23a2b,#ff8a75);
+--soft:light-dark(#eef3ef,#1b2a24);--acc:light-dark(#b45309,#f2c94c);--mark:light-dark(#fde9a8,#5a4a12)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{overflow-x:clip}
+.katex{position:relative}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans KR",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Gothic A1",sans-serif;line-height:1.15;margin:0;text-wrap:balance}
+button{font:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible,textarea:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 max(4vw,14px)}
+header.top{padding-top:22px;padding-bottom:10px}
+.top h1{font-size:clamp(26px,4vw,40px);font-weight:800;display:flex;align-items:center;flex-wrap:wrap;gap:4px 10px}
+.top h1 .logo{width:1.15em;height:auto;flex:0 0 auto}
+:root:not([data-theme=light]) .top h1 .logo ellipse:first-child{fill:light-dark(#1f3d33,#9fc4b2)}
+.top h1 .subj:empty{display:none}
+.top h1 .subj{font:600 14px/1 "IBM Plex Sans KR",sans-serif;background:var(--board);color:var(--chalk);padding:6px 10px;border-radius:999px;letter-spacing:0}
+.top p .tag{color:var(--ink);font-weight:600}
+.thead{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.setw{position:relative;flex:0 0 auto}
+.btn.gear{display:inline-flex;align-items:center;gap:6px;padding:0 14px}
+.btn.gear[aria-expanded=true]{background:var(--soft);border-color:var(--board)}
+.setpop{position:absolute;right:0;top:calc(100% + 8px);z-index:60;width:min(300px,calc(100vw - 28px));background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px 16px;box-shadow:0 14px 34px -14px rgba(0,0,0,.35)}
+.setpop .sp-h{font:600 13px "IBM Plex Sans KR",sans-serif;color:var(--mute);margin:0 0 8px}
+.setpop .sp-h~.sp-h{margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+.setpop .zoom,.setpop .sp-row{display:flex;gap:6px;flex-wrap:wrap}
+.setpop .zoom .btn,.setpop .sp-row .btn{flex:1 1 auto}
+.setpop .sp-n{margin:6px 0 0;font-size:12px;line-height:1.5;color:var(--mute)}
+#noteCount{font-weight:600;margin-left:2px}
+.top p{margin:6px 0 0;color:var(--mute);font-size:14px}
+.bar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:12px}
+.btn{min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.btn.pri{background:var(--board);color:var(--chalk);border-color:var(--board)}
+.btn.sm{min-height:36px;padding:0 12px;font-size:14px}
+a.btn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;font:inherit;font-size:inherit}
+.finder{padding-top:6px;padding-bottom:10px}
+.finder.closed{display:none}
+.fhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.fhead h2{font-size:20px}
+.frow{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr))}
+.fsel{display:grid;gap:4px;font-size:13px;color:var(--mute)}
+select,input[type=search],input[type=text]{font:16px "IBM Plex Sans KR",sans-serif;min-height:44px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);width:100%}
+.fsearch{display:flex;gap:10px;align-items:center;margin-top:10px;flex-wrap:wrap}
+.fsearch input[type=search]{flex:1 1 220px}
+.fchk{display:flex;gap:6px;align-items:center;font-size:14px;min-height:44px;white-space:nowrap}
+.fchk input{width:20px;height:20px;accent-color:var(--board)}
+.flist{display:grid;gap:6px;margin-top:6px}
+.fgrp{font:600 13px "IBM Plex Sans KR";color:var(--mute);margin:10px 0 2px}
+.fit{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 10px;text-align:left;width:100%;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);min-height:44px}
+.fit[aria-current=true]{border:2px solid var(--board);background:var(--soft)}
+.fit .fc{grid-row:span 2;font:600 13px "IBM Plex Sans KR";background:var(--board);color:var(--chalk);border-radius:8px;padding:2px 8px;align-self:start;white-space:nowrap}
+.fit .ft{font-family:"Gowun Batang",serif;font-size:16px;line-height:1.5}
+.fit .fs{font-size:13px;color:var(--mute)}
+.fit mark{background:var(--mark);color:inherit;border-radius:3px}
+.fit .dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--yellow);margin-left:6px;vertical-align:middle}
+nav.crumb{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:8px 0}
+.cin{display:flex;gap:10px;align-items:center}
+.pnav{display:inline-flex;flex:0 0 auto}
+.pnav .btn{padding:0 11px;white-space:nowrap}
+.pnav .btn:first-child{border-radius:10px 0 0 10px}
+.pnav .btn:last-child{border-radius:0 10px 10px 0;margin-left:-1px}
+.pnav .btn:disabled{color:var(--mute);opacity:.55;cursor:default}
+.where{flex:1;font-size:14px;line-height:1.35;overflow:hidden}
+.where b{display:block;font-family:"Gowun Batang",serif;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.where span{color:var(--mute);font-size:12px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.scroll{overflow-x:auto;scrollbar-width:thin}
+.chips{display:flex;gap:6px;align-items:center;width:max-content;padding:2px 0}
+.dom{font-size:13px;color:var(--mute);padding:0 4px 0 10px;white-space:nowrap}
+.chip{min-height:40px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);white-space:nowrap;font-size:14px}
+.chip[aria-current=true]{background:var(--board);color:var(--chalk);border-color:var(--board)}
+.chip .dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--yellow);margin-left:6px;vertical-align:middle}
+.board{--fg:var(--chalk);--axis:rgba(243,239,226,.55);--paper:var(--board);--acc:#f2c94c;background:var(--board);color:var(--chalk);border-radius:18px;padding:clamp(18px,3vw,34px);margin:18px 0;box-shadow:inset 0 0 0 6px rgba(0,0,0,.12),0 10px 30px -18px #000}
+.bq{border:1px solid rgba(242,201,76,.45);border-radius:12px;padding:10px 14px;margin-bottom:16px}
+.bq b{display:block;font:600 12px "IBM Plex Sans KR";color:var(--yellow)}
+.bq span{font-family:"Gowun Batang",serif;font-size:clamp(17px,2.1vw,21px)}
+.board .code{font-size:13px;opacity:.75;letter-spacing:.02em}
+.board .std{font-family:"Gowun Batang",serif;font-size:clamp(17px,2vw,20px);margin:6px 0 14px}
+.board .std small{font-family:"IBM Plex Sans KR";font-size:12px;opacity:.7;margin-left:6px}
+.board h2{font-size:clamp(24px,3.4vw,34px);color:var(--yellow);margin-bottom:12px}
+.board .core{font-family:"Gowun Batang",serif;font-size:clamp(20px,2.6vw,27px);line-height:1.55;border-top:1px dashed rgba(243,239,226,.35);padding-top:14px}
+.ladder{margin-top:16px;display:grid;gap:8px}
+.rung{border-left:3px solid var(--yellow);padding:6px 0 6px 12px;font-family:"Gowun Batang",serif;font-size:clamp(16px,2vw,19px)}
+.rung b{font-family:"IBM Plex Sans KR";font-size:12px;color:var(--yellow);display:block;font-weight:600}
+.board .ctl{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.board .btn{background:rgba(243,239,226,.1);color:var(--chalk);border-color:rgba(243,239,226,.35)}
+.board .btn.go{background:var(--yellow);color:#1b211e;border-color:var(--yellow)}
+.wait{display:inline-flex;gap:6px;align-items:center;font-size:13px;padding:3px 10px;border-radius:999px;background:rgba(242,201,76,.16);color:inherit;white-space:nowrap}
+.board .wait{background:rgba(242,201,76,.2);margin-top:10px}
+.grid{display:grid;gap:22px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:1040px){.grid{grid-template-columns:minmax(0,1fr) 360px}.side{position:sticky;top:70px;align-self:start;max-height:calc(100vh - 86px);overflow:auto}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.design dl{margin:0;display:grid;gap:12px}
+.design dt{font-size:12px;color:var(--mute);font-weight:600}
+.design dd{margin:2px 0 0}
+.idea{font-family:"Gowun Batang",serif;line-height:1.7}
+.idea mark{background:var(--mark);color:inherit;padding:1px 3px;border-radius:4px}
+.org{background:var(--soft);border-radius:10px;padding:12px 14px;font-family:"Gowun Batang",serif}
+.badge{display:inline-block;font-size:12px;font-weight:600;padding:2px 8px;border-radius:6px;background:var(--soft);color:var(--ink);margin-right:6px;white-space:nowrap}
+.badge.y{background:var(--yellow);color:#1b211e}
+.badge.b{background:var(--board);color:var(--chalk)}
+.ichip{display:inline-block;font-size:12px;padding:2px 8px;border-radius:999px;border:1px solid var(--acc);color:var(--acc);white-space:nowrap}
+.phase{margin-top:26px}
+.phase h3{font-size:22px;display:flex;align-items:baseline;gap:10px;margin-bottom:10px}
+.phase h3>span{font:14px "IBM Plex Sans KR";color:var(--mute)}
+.qs{display:grid;gap:12px}
+.q .head{display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap}
+.q .txt{font-family:"Gowun Batang",serif;font-size:18px;line-height:1.6;margin:10px 0}
+.q.core{border:2px solid var(--board)}
+.q.cq{background:var(--soft)}
+.meta{font-size:13px;color:var(--mute);display:flex;gap:6px 12px;flex-wrap:wrap;align-items:center}
+.bridge{margin-top:10px;padding:8px 12px;border-left:3px solid var(--acc);font-size:15px}
+.bridge b{font-size:12px;color:var(--acc);margin-right:6px}
+details{margin-top:10px}
+summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:8px;min-height:40px;padding:6px 12px;border:1px dashed var(--mute);border-radius:10px;font-size:14px;font-weight:600;width:fit-content;max-width:100%}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"";flex:none;border-left:8px solid currentColor;border-top:5px solid transparent;border-bottom:5px solid transparent;transition:transform .15s}
+details[open]>summary::before{transform:rotate(90deg)}
+summary::after{content:"눌러서 펼치기";font-weight:400;font-size:12px;color:var(--mute);white-space:nowrap}
+details[open]>summary::after{content:"눌러서 접기"}
+summary:hover{background:var(--soft)}
+.board summary{border-color:rgba(243,239,226,.5)}.board summary::after{color:rgba(243,239,226,.75)}.board summary:hover{background:rgba(243,239,226,.08)}
+.src{font-size:13px;color:var(--mute)}.src b{font-weight:600;margin-right:6px;color:var(--ink)}
+ul.ex{margin:6px 0 0;padding-left:20px}
+ul.ex li.miss{color:var(--red)}
+ul.ex li.miss::marker{content:"✕ "}
+.rebut{list-style:none;padding:0;margin:6px 0 0;display:grid;gap:8px}
+.rebut li{background:var(--soft);border-radius:10px;padding:8px 12px;font-size:15px}
+.rebut .say{color:var(--red);font-size:13px;display:block}
+.rebut .ask{display:block;margin-top:2px}
+.help{font-size:14px;margin-top:8px;color:var(--mute)}
+ol.opts{margin:8px 0 0;padding-left:22px}
+ol.opts li{padding:3px 0}
+ol.opts li.ok{font-weight:600}
+ol.opts .why{display:block;font-size:13px;color:var(--mute);font-weight:400}
+ol.opts .why i{font-style:normal;color:var(--acc)}
+.basic{border:2px dashed var(--board)}
+.side h3{font-size:18px;margin:0 0 8px}
+.side section{margin-bottom:18px}
+.side p,.side li{font-size:14px}
+.cons{border-left:3px solid var(--line);padding:4px 0 4px 10px;margin:8px 0;font-size:14px}
+.cons.hard{border-color:var(--red)}
+.cons.soft{border-color:var(--board)}
+.terms{display:flex;flex-wrap:wrap;gap:6px;font-size:13px}
+.terms>span{background:var(--soft);padding:2px 8px;border-radius:6px}
+textarea{width:100%;min-height:90px;font:16px/1.5 "IBM Plex Sans KR",sans-serif;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.note{font-size:13px;color:var(--mute)}
+/* 그림 */
+.fig{--fg:var(--ink);--axis:var(--mute);--paper:var(--card);margin:10px 0 0}
+.fig .panels{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
+.fig .pn{max-width:440px}
+.fig .pn{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:6px 6px 4px}
+.board .fig{--fg:var(--chalk);--axis:rgba(243,239,226,.6);--paper:transparent;--acc:#f2c94c}
+.board .fig .pn{border-color:rgba(243,239,226,.25)}
+.board .fig .dt.o{fill:var(--board)}
+.fig .pl{font-size:14px;text-align:center;min-height:20px}
+.fig .pn>svg,.fig .pn svg[role=img]{display:block;width:100%;height:auto}
+.fig figcaption{font-size:13px;color:var(--mute);margin-top:6px}
+.board .fig figcaption{color:rgba(243,239,226,.75)}
+.fig .ax{stroke:var(--axis);stroke-width:1.2}.fig .axh{fill:var(--axis)}
+.fig .tk{fill:var(--axis);font:11px "IBM Plex Sans KR",sans-serif}
+.fig .cv{fill:none;stroke:var(--fg);stroke-width:2.4;stroke-linejoin:round}
+.fig .cv.soft{opacity:.5}.fig .cv.accent{stroke:var(--acc)}
+.fig .ln{stroke-width:1.8}.fig .ln.accent{stroke:var(--acc)}
+.fig .ln.soft{stroke:var(--fg);opacity:.45;stroke-dasharray:6 5}
+.fig .ln.dash{stroke:var(--axis);stroke-dasharray:4 4;stroke-width:1.2}
+.fig .dt.f{fill:var(--fg)}.fig .dt.o{fill:var(--paper);stroke:var(--fg);stroke-width:2}
+.fig .dt.acc{fill:var(--acc)}.fig .dt.ghost{fill:var(--acc);opacity:.3}.fig .arr{fill:var(--acc)}
+.fig .sh{fill:var(--acc);opacity:.24}.fig .sh.neg{fill:var(--red);opacity:.24}.fig .sh.soft{fill:var(--fg);opacity:.13}.fig .sh.accent{fill:var(--acc);opacity:.6}
+.fig .lb{fill:var(--fg);font:13px "IBM Plex Sans KR",sans-serif}.fig .lb.sm{font-size:11px}
+.fig .rc{fill:var(--fg);opacity:.12;stroke:var(--fg);stroke-width:1.2}.fig .rc.acc{fill:var(--acc);opacity:.35}.fig .rc.corner{fill:var(--red);opacity:.3}
+.fig .ln.bar{stroke-width:4;stroke-linecap:round;stroke-dasharray:none}.fig .ln.bar.soft{stroke:var(--fg);opacity:.55}.fig .ln.bar.acc{stroke:var(--acc)}
+.fig .dt.soft.f{fill:var(--fg)}.fig .dt.o.acc{fill:var(--paper);stroke:var(--acc);stroke-width:2.4}.fig .dt.o.soft{stroke-width:2.4}.fig .arr.soft{fill:var(--fg);opacity:.55}
+.fig .ln.thick{stroke:var(--acc);stroke-width:5;stroke-linecap:round;opacity:.9}
+.fig .ln.col{stroke:var(--fg);stroke-width:7;opacity:.5}.fig .ln.col.acc{stroke:var(--acc);opacity:.9}.fig .dt.sq.soft{opacity:.4}
+.fig .vu{fill:none;stroke:var(--fg);stroke-width:1.2;opacity:.6}.fig .vc{fill:none;stroke:var(--fg);stroke-width:1.6}.fig .vsh{fill:var(--acc);opacity:.32}
+.fig .ln.mp{stroke:var(--fg);stroke-width:1.4;opacity:.8}.fig .ln.mp.acc{stroke:var(--acc);stroke-width:2.2;opacity:1}.fig .arh{fill:var(--fg)}.fig .arh.acc{fill:var(--acc)}
+.fig .ln.tr{stroke:var(--fg);opacity:.45;stroke-width:1.2}.fig .lb.dup{opacity:.3;text-decoration:line-through}.fig .lb.accf{fill:var(--acc);font-weight:600}
+.slide{display:flex;gap:8px;align-items:center;margin-top:6px;flex-wrap:wrap}
+.slide input{flex:1 1 160px;height:36px;accent-color:var(--acc)}
+.slide .rd{display:flex;gap:4px 12px;flex-wrap:wrap;font-size:13px;width:100%}
+.slide .rd b{font-weight:600}
+.figbox summary{font-size:14px}
+footer{margin:40px 0 30px;padding-top:16px;border-top:1px solid var(--line);font-size:13px;color:var(--mute)}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--board);color:var(--chalk);padding:10px 16px;border-radius:10px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.on{opacity:1}
+dialog{max-width:min(640px,92vw);border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink)}
+.zoom{display:inline-flex;gap:4px;align-items:center}
+.zoom .btn[aria-pressed=true]{background:var(--board);color:var(--chalk);border-color:var(--board)}
+main,.finder,nav.crumb{zoom:var(--zoom,1)}
+.jump{display:flex;gap:6px;align-items:center;padding-top:6px;white-space:nowrap}
+.jump .btn{flex:0 0 auto}
+.btn.exp{background:light-dark(#e3f0e7,#1d3a2e);border-color:light-dark(#b7d4c1,#2f5a47);color:light-dark(#1f4a37,#cfe6d8)}
+.btn.col{background:light-dark(#f1ebdd,#3a3222);border-color:light-dark(#dccfb2,#5c4e32);color:light-dark(#5b4a26,#eadcbc)}
+.btn.fold{background:light-dark(#e8eef4,#1e2a36);border-color:light-dark(#c3d2e0,#34485c);color:light-dark(#2b4257,#d3e0ec)}.btn.fold:hover{background:light-dark(#dbe5ee,#26384a)}
+.btn.exp:hover{background:light-dark(#d4e8db,#24473a)}.btn.col:hover{background:light-dark(#e9e0cc,#463c29)}
+.jump .jl{flex:0 0 auto;font-size:12px;color:var(--mute)}
+.jump .tabs{flex:0 0 auto;display:inline-flex;gap:2px;padding:3px;border-radius:999px;background:var(--soft);border:1px solid var(--line)}
+.jump [role=tab]{border:0;background:transparent;font:inherit;font-size:13px;color:var(--ink);padding:0 12px;min-height:32px;border-radius:999px;cursor:pointer;transition:background .15s,color .15s}
+.jump [role=tab]:hover{background:var(--line)}
+.jump [role=tab][aria-selected=true]{background:var(--board);color:var(--chalk);font-weight:600}
+.jump [role=tab] small{font-size:11px;opacity:.75;margin-left:3px}
+.jump .jsep{flex:0 0 auto;width:1px;height:22px;background:var(--line);margin:0 4px}
+/* 보기 탭: 누른 부분만 남김 */
+#main[data-view]:not([data-view=all]) .grid{grid-template-columns:minmax(0,1fr)}
+#main[data-view]:not([data-view=all]):not([data-view=board]) .board{display:none}
+#main[data-view=board] .grid{display:none}
+#main[data-view]:not([data-view=all]) .grid>div>section{display:none}
+#main[data-view=design] #sec-design,#main[data-view=intro] #sec-intro,#main[data-view=dev] #sec-dev,#main[data-view=close] #sec-close,#main[data-view=basic] #sec-basic{display:block}
+#main[data-view]:not([data-view=all]):not([data-view=side]) #sec-side{display:none}
+#main[data-view=side] .grid>div{display:none}
+#main[data-view=side] .side{position:static;max-height:none;overflow:visible}
+#main[data-view=side] .grid,#main[data-view=design] .grid{margin-top:18px}
+#main[data-view]:not([data-view=all])>*{animation:vin .18s ease-out}
+@keyframes vin{from{opacity:.4}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){#main>*{animation:none!important}}
+[id^=sec-]{scroll-margin-top:130px}
+button.wait{border:0;cursor:pointer;font:inherit;font-size:13px}
+button.wait::after{content:"▶";font-size:9px;margin-left:2px;opacity:.7}
+[data-tip]{text-decoration:underline dotted;text-underline-offset:3px;cursor:help}
+.badge[data-tip],.ichip[data-tip]{text-decoration:none}
+.pick{min-height:34px;padding:0 10px;border-radius:999px;border:1px solid var(--board);background:transparent;color:var(--ink);font-size:13px;white-space:nowrap}
+.pick[aria-pressed=true]{background:var(--board);color:var(--chalk)}
+.pick[aria-pressed=true]::before{content:"✓ "}
+ol.opts li.ok::before{content:"✓ ";font-weight:700}
+ol.opts.shown li:not(.ok)::before{content:"✕ ";color:var(--red)}
+.rebut .say::before{content:"✕ "}
+.fig .sgn{fill:var(--fg);font:700 18px "IBM Plex Sans KR",sans-serif;paint-order:stroke;stroke:var(--paper);stroke-width:3px}
+.board .fig .sgn{stroke:var(--board)}
+.sk{border-radius:12px;background:linear-gradient(90deg,var(--soft) 25%,var(--line) 50%,var(--soft) 75%);background-size:200% 100%;animation:sk 1.2s linear infinite}
+.sk-board{height:300px;margin:18px 0}.sk-line{height:18px;margin:10px 0}.sk-line.short{width:60%}.sk-card{height:140px;margin:12px 0}.sk-row{height:64px}
+@keyframes sk{to{background-position:-200% 0}}
+
+/* ux.js — 말풍선 · 타이머 · 담기 · 발표 · 인쇄 · 둘러보기 */
+.tipbox{position:fixed;z-index:80;background:var(--ink);color:var(--bg);font-size:13px;line-height:1.5;padding:8px 10px;border-radius:8px;box-shadow:0 6px 20px -8px #000;pointer-events:none}
+.tdock{position:fixed;right:14px;bottom:14px;z-index:30;background:var(--board);color:var(--chalk);border-radius:16px;padding:12px;box-shadow:0 10px 30px -10px #000;width:200px}
+.tmr{display:grid;justify-items:center;gap:6px;position:relative}
+.tmr svg{width:120px;height:120px;transform:rotate(-90deg)}
+.tmr .tbg{fill:none;stroke:rgba(243,239,226,.18);stroke-width:9}
+.tmr .tfg{fill:none;stroke:var(--yellow);stroke-width:9;stroke-linecap:round}
+.tmr .tnum{position:absolute;top:34px;left:0;right:0;text-align:center;font-family:"Gothic A1",sans-serif}
+.tmr .tnum b{font-size:40px;line-height:1}.tmr .tnum span{font-size:13px;margin-left:2px}
+.tmr .tmsg{font-size:13px;text-align:center;min-height:2.6em}
+.tmr.done .tmsg{color:var(--yellow);font-weight:600}
+.tmr .tctl{display:flex;gap:4px}
+.tmr .btn{background:rgba(243,239,226,.1);color:var(--chalk);border-color:rgba(243,239,226,.35)}
+dialog.basket{width:min(680px,94vw)}
+.pgrid{display:grid;gap:10px;margin:10px 0}@media(min-width:620px){.pgrid{grid-template-columns:1fr 1fr}}
+#pText{min-height:280px;font:14px/1.55 ui-monospace,"IBM Plex Sans KR",monospace;background:var(--bg)}
+.pbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}
+.side .pbtn{width:100%;margin-top:8px}
+.blist{list-style:none;padding:0;margin:10px 0;display:grid;gap:8px}
+.blist li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:8px;background:var(--card)}
+.blist li.drag{border-color:var(--board);box-shadow:0 6px 16px -8px #000;opacity:.9}
+.blist .handle{cursor:grab;touch-action:none;font-size:22px;padding:4px 8px;user-select:none}
+.blist .bt{font-family:"Gowun Batang",serif;font-size:15px}.blist .bt small{display:block;font:12px "IBM Plex Sans KR";color:var(--mute)}
+.blist .bud{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end}
+.bact{display:flex;gap:8px;flex-wrap:wrap}
+.undo-in{display:flex;gap:10px;align-items:center;background:var(--soft);padding:8px 12px;border-radius:10px;margin:8px 0}
+.pres{position:fixed;inset:0;z-index:60;background:var(--board);color:var(--chalk);display:grid;grid-template-rows:auto 1fr auto;grid-template-columns:minmax(0,1fr) auto;gap:10px 24px;padding:clamp(14px,2.4vw,36px);overflow:auto;--fg:var(--chalk);--acc:#f2c94c}
+.pres .ptop{grid-column:1/-1;display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.pres .pbq{font-family:"Gowun Batang",serif;font-size:calc(clamp(15px,1.6vw,22px) * var(--zoom,1));border:1px solid rgba(242,201,76,.45);border-radius:12px;padding:8px 14px}
+.pres .pbq b{display:block;font:600 12px "IBM Plex Sans KR";color:var(--yellow)}
+.pres .pinfo{font-size:14px;opacity:.75;margin-bottom:8px}
+.pres .pq{font-family:"Gowun Batang",serif;font-size:calc(clamp(24px,3.6vw,56px) * var(--zoom,1));line-height:1.5}
+.pres .opts{font-size:calc(clamp(18px,2.2vw,32px) * var(--zoom,1));margin-top:12px}
+.pres .rung{border-left:4px solid var(--yellow);padding:6px 0 6px 14px;margin-top:12px;font-family:"Gowun Batang",serif;font-size:calc(clamp(18px,2.4vw,36px) * var(--zoom,1))}
+.pres .rung b{display:block;font:600 14px "IBM Plex Sans KR";color:var(--yellow)}
+.pres .pbridge{margin-top:16px;padding:10px 14px;border-left:4px solid var(--yellow);background:rgba(243,239,226,.06);font-family:"Gowun Batang",serif;font-size:calc(clamp(18px,2.2vw,32px) * var(--zoom,1))}
+.pres .pbridge b{display:block;font:600 14px "IBM Plex Sans KR";color:var(--yellow)}
+.pres .fig{--fg:var(--chalk);--axis:rgba(243,239,226,.6);--paper:transparent;--acc:#f2c94c}
+.pres .fig .panels{grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),560px))}
+.pres .fig .pn{border-color:rgba(243,239,226,.25)}.pres .fig .dt.o{fill:var(--board)}.pres .fig .sgn{stroke:var(--board)}
+.pres .fig figcaption{color:rgba(243,239,226,.75)}
+.pres .pside{grid-row:2;grid-column:2;align-self:start}
+.pres .pctl{grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.pres .btn{background:rgba(243,239,226,.1);color:var(--chalk);border-color:rgba(243,239,226,.35);min-height:52px;font-size:17px}
+.pres .btn.go{background:var(--yellow);color:#1b211e;border-color:var(--yellow)}
+.pres .wait{font-size:16px;padding:8px 14px;background:rgba(242,201,76,.2)}
+.pres .pwait{flex:1 1 auto;min-width:fit-content}
+@media(max-width:760px){.pres{grid-template-columns:minmax(0,1fr)}.pres .pside{grid-row:auto;grid-column:1}}
+html.presenting body{overflow:hidden}
+#printView{position:fixed;inset:0;z-index:55;overflow:auto;background:#fff;color:#111;padding:16px}
+#printView .pvbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;max-width:820px;margin:0 auto 12px;padding:10px;border:1px solid #ccc;border-radius:12px;background:#f6f6f2}
+#printView .pvbar label{display:flex;gap:4px;align-items:center;font-size:14px;min-height:36px}
+#printView .btn{background:#fff;color:#111;border-color:#bbb}#printView .btn.pri{background:#1f3d33;color:#fff}
+.sheet{max-width:820px;margin:0 auto;font-size:14px;line-height:1.55;color:#111}
+.sheet h1{font-size:24px;margin:4px 0 8px}.sheet h2{font-size:16px;margin:16px 0 6px}
+.sheet .pt{width:100%;border-collapse:collapse;margin:8px 0 12px}.sheet .pt th,.sheet .pt td{border:1px solid #999;padding:5px 8px;text-align:left;vertical-align:top}.sheet .pt th{width:9.5em;background:#f2f2ee;font-weight:600}
+.pq-list{padding-left:22px}.pq-list>li{margin:0 0 12px;break-inside:avoid}
+.pq-list .pr{font-size:12px;color:#444;margin:0}.pq-list .qt{font-family:"Gowun Batang",serif;font-size:16px;margin:2px 0}
+.pq-list .sub{margin:2px 0 2px 8px;font-size:13px}.pq-list .sub b{font-weight:600}
+.sheet .note{color:#555;font-size:12px}
+@media print{
+  html.previewing body>*:not(#printView){display:none!important}
+  #printView{position:static;padding:0}#printView .pvbar{display:none}
+  .sheet{max-width:none}
+  @page{size:A4;margin:14mm}
+}
+.tour-ring{position:fixed;z-index:70;border-radius:12px;box-shadow:0 0 0 9999px rgba(10,16,13,.55);outline:3px solid var(--yellow);pointer-events:none;transition:all .2s}
+.tour-bub{position:fixed;z-index:71;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:14px 16px;box-shadow:0 12px 32px -12px #000}
+.tour-bub h3{font-size:18px;margin:2px 0 6px}.tour-bub p{margin:0 0 8px;font-size:15px}.tour-bub .tb{display:flex;gap:6px;justify-content:flex-end}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+button.wait[data-tip]{text-decoration:none}
+.pres .opts{padding-left:1.8em}
+@media(max-width:600px){.blist li{grid-template-columns:auto minmax(0,1fr)}.blist .bud{grid-column:2;justify-content:flex-start}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<header class="top wrap">
+  <div class="thead"><h1><svg class="logo" viewBox="0 0 48 32" aria-hidden="true"><ellipse cx="9" cy="24" rx="7" ry="4.5" fill="#1f3d33"/><ellipse cx="24" cy="17" rx="7" ry="4.5" fill="#3f6b58"/><ellipse cx="39" cy="10" rx="7" ry="4.5" fill="#f2c94c"/></svg>질문 징검다리<span class="subj" id="subjTag"></span></h1>
+    <div class="setw"><button class="btn gear" id="setBtn" aria-haspopup="dialog" aria-expanded="false" aria-controls="setPop"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M19.4 13a7.6 7.6 0 0 0 0-2l2-1.6a.5.5 0 0 0 .1-.6l-1.9-3.3a.5.5 0 0 0-.6-.2l-2.4 1a7.3 7.3 0 0 0-1.7-1l-.4-2.6a.5.5 0 0 0-.5-.4h-3.8a.5.5 0 0 0-.5.4L9.3 5.3a7.3 7.3 0 0 0-1.7 1l-2.4-1a.5.5 0 0 0-.6.2L2.7 8.8a.5.5 0 0 0 .1.6l2 1.6a7.6 7.6 0 0 0 0 2l-2 1.6a.5.5 0 0 0-.1.6l1.9 3.3c.1.2.4.3.6.2l2.4-1c.5.4 1.1.7 1.7 1l.4 2.6c0 .2.3.4.5.4h3.8c.2 0 .5-.2.5-.4l.4-2.6c.6-.3 1.2-.6 1.7-1l2.4 1c.2.1.5 0 .6-.2l1.9-3.3a.5.5 0 0 0-.1-.6zM12 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z"/></svg><span>설정</span></button>
+      <div class="setpop" id="setPop" role="dialog" aria-label="설정" hidden>
+        <div class="sp-h" id="zoomLabel">글자 크기</div>
+        <div class="zoom" role="group" aria-labelledby="zoomLabel"><button class="btn sm" data-zoom="1" aria-pressed="true">보통</button><button class="btn sm" data-zoom="1.15" aria-pressed="false">크게</button><button class="btn sm" data-zoom="1.3" aria-pressed="false">아주 크게</button></div>
+        <div class="sp-h">도움말</div>
+        <div class="sp-row"><button class="btn sm" id="tourBtn">둘러보기</button><button class="btn sm" id="legendBtn">태그 읽는 법</button></div>
+        <div class="sp-row"><a class="btn sm" id="manualBtn" href="manual.html">사용 설명서</a></div>
+        <div class="sp-h">메모</div>
+        <div class="sp-row"><button class="btn sm" id="copyNotes">메모 모아 복사 <b id="noteCount"></b></button></div>
+        <p class="sp-n">성취기준마다 ‘근거’ 맨 아래 메모 칸에 적은 글을 한꺼번에 복사합니다.</p>
+      </div>
+    </div>
+  </div>
+  <p><b class="tag">성취기준에서 핵심 아이디어까지, 한 칸씩 건너가는 수학 발문.</b> 단원을 고르거나 검색해 성취기준을 고르면 핵심 아이디어를 향하는 도입·전개·정리 발문, 3단 비계와 되묻기, 최소 성취수준 기초 질문, 그래프를 보여 줍니다.</p>
+</header>
+<section class="finder wrap" id="finder" aria-label="단원 찾기">
+  <div class="fhead"><h2>단원 찾기</h2><button class="btn sm fold" id="fClose" hidden><span aria-hidden="true">▴</span> 검색창 접기</button></div>
+  <div class="frow">
+    <label class="fsel">과목<select id="fSubj"></select></label>
+    <label class="fsel">대단원<select id="fDom"></select></label>
+    <label class="fsel">중단원<select id="fUnit"></select></label>
+  </div>
+  <div class="fsearch"><input type="search" id="fq" placeholder="검색: 예) 접선, 넓이, 평균값, 연속" autocomplete="off" aria-label="성취기준 검색"><label class="fchk"><input type="checkbox" id="fqq"> 발문까지</label></div>
+  <p class="note" id="fcount"></p>
+  <div id="flist" class="flist"><div class="sk sk-row"></div><div class="sk sk-row"></div><div class="sk sk-row"></div></div>
+</section>
+<nav class="crumb" id="crumb" aria-label="현재 위치"><div class="wrap cin"><div class="pnav" role="group" aria-label="성취기준 이동"><button class="btn sm" id="navPrev" aria-label="이전 성취기준">‹ 이전</button><button class="btn sm" id="navNext" aria-label="다음 성취기준">다음 ›</button></div><div class="where" id="where"></div><button class="btn sm pri" id="fOpen">단원·검색</button></div>
+<div class="wrap jump scroll" id="jump"><span class="jl" id="viewLabel">보기</span><div class="tabs" role="tablist" aria-labelledby="viewLabel"><button type="button" role="tab" data-view="all" aria-controls="main" aria-selected="true" tabindex="0">전체</button><button type="button" role="tab" data-view="board" aria-controls="main" aria-selected="false" tabindex="-1">칠판</button><button type="button" role="tab" data-view="design" aria-controls="main" aria-selected="false" tabindex="-1">설계</button><button type="button" role="tab" data-view="intro" aria-controls="main" aria-selected="false" tabindex="-1">도입<small data-vc="intro"></small></button><button type="button" role="tab" data-view="dev" aria-controls="main" aria-selected="false" tabindex="-1">전개<small data-vc="dev"></small></button><button type="button" role="tab" data-view="close" aria-controls="main" aria-selected="false" tabindex="-1">정리<small data-vc="close"></small></button><button type="button" role="tab" data-view="basic" aria-controls="main" aria-selected="false" tabindex="-1">기초 질문</button><button type="button" role="tab" data-view="side" aria-controls="main" aria-selected="false" tabindex="-1">근거</button></div><span class="jsep" aria-hidden="true"></span><button class="btn sm exp" id="expandAll"><span aria-hidden="true">▾</span> 모두 펼치기</button><button class="btn sm col" id="collapseAll"><span aria-hidden="true">▴</span> 모두 접기</button><button class="btn sm pri" id="basketBtn">오늘 쓸 질문 <b id="basketN">0</b></button></div></nav>
+<main class="wrap" id="main"><div class="skel" aria-label="불러오는 중"><div class="sk sk-board"></div><div class="sk sk-line"></div><div class="sk sk-line short"></div><div class="sk sk-card"></div><div class="sk sk-card"></div></div></main>
+<footer class="wrap" id="foot"></footer>
+<div class="toast" id="toast" role="status"></div>
+<dialog id="dlg"><div id="dlgBody"></div><p><button class="btn pri" id="dlgClose">닫기</button></p></dialog>
+<script src="vendor/katex/katex.min.js"></script>
+<script src="vendor/katex/auto-render.min.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+const ROLE_SRC={'선행지식 활성화':'오수벨 선행조직자','예측·인지 갈등':'Swan 인지 갈등','관련성':'Keller ARCS','목표 설정':'별책 8 (나)②, Hattie',
+ '핵심 탐구':'개념 기반 탐구','점진적 분화':'오수벨','점검(hinge)':'Wiliam','통합적 조정':'오수벨','일반화':'Erickson','전이':'Perkins & Salomon','성찰·가치':'가치·태도','큰 질문 잇기':'핵심 아이디어'};
+const CONS_LABEL={hard:'넘지 않기',soft:'권장 방법',vocab:'용어·기호',value:'가치·태도 지도'};
+let D=null,cur=null,step=0,SUBJ=null;const CACHE={};const APP_VERSION='v1.0';
+const KX_MACROS={'\\lim':'\\mathop{\\mathrm{lim}}\\limits'};
+function math(el){try{renderMathInElement(el,{delimiters:[{left:'$',right:'$',display:false}],throwOnError:false,macros:Object.assign({},KX_MACROS)})}catch(e){}}
+function toast(t){const el=$('#toast');el.textContent=t;el.classList.add('on');setTimeout(()=>el.classList.remove('on'),1800)}
+function short(code){return code.replace(/^.*?(\d\d)-(\d\d)$/,'$1·$2')}
+function subjPrefix(k){const s=SUBJECTS.find(x=>x[0]===k);return s?s[3]:'s'}
+function hashOf(code){return subjPrefix(SUBJ)+code.replace(/\D/g,'').slice(-4)}
+function subjOfHash(h){const s=SUBJECTS.find(x=>x[2]&&new RegExp('^'+x[3]+'\\d{4}$').test(h));return s?s[0]:null}
+function noteKey(code){return 'balmun-note-'+code}
+function countNotes(){const n=D.sets.filter(s=>(store.get(noteKey(s.code))||'').trim()).length;$('#noteCount').textContent=n?`${n}개`:''}
+function domOf(code){return D.curriculum.domains.find(d=>d.standards.some(s=>s.code===code))}
+function phrase(dom,id){for(const d of D.curriculum.domains){const p=(d.phrases||[]).find(p=>p.id===id);if(p)return p}return {label:id}}
+
+/* [키, 이름, 공개 여부, 주소 머리글자] — 주소는 #s0101(미적분Ⅰ), #ca0101(공통수학1)처럼 글자+숫자만 쓴다 */
+const SUBJECTS=[['common1','공통수학1',true,'ca'],['common2','공통수학2',true,'cb'],['algebra','대수',true,'al'],['calculus1','미적분Ⅰ',true,'s'],['calculus2','미적분Ⅱ',true,'cc'],['probstat','확률과 통계',true,'ps'],['econmath','경제 수학',true,'em'],['aimath','인공지능 수학',true,'ai'],['practstat','실용 통계',true,'pt'],['mathculture','수학과 문화',true,'mc']];
+let F={dom:'',unit:'',q:'',qq:false};
+function loadF(){F={dom:'',unit:'',q:'',qq:false};try{Object.assign(F,JSON.parse(store.get('balmun-finder-'+SUBJ)||(SUBJ==='calculus1'?store.get('balmun-finder'):null)||'{}'))}catch(e){}}
+function saveF(){store.set('balmun-finder-'+SUBJ,JSON.stringify(F))}
+const norm=t=>String(t||'').replace(/\\[a-zA-Z]+|[${}\s]/g,'').toLowerCase();
+function hl(text,q){ // 수식 밖의 글자만 표시
+  if(!q)return esc(text);const parts=String(text).split(/(\$[^$]*\$)/);const re=new RegExp(q.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'gi');
+  return parts.map(p=>p.startsWith('$')?esc(p):esc(p).replace(re,m=>`<mark>${m}</mark>`)).join('')}
+function setText(set){return [set.questions.map(q=>[q.text,q.bridge,...(q.options||[]),...(q.rebut||[])].join(' ')).join(' '),set.ladder.l1,set.ladder.l2,set.ladder.l3,set.ladder.back,set.basic.text,set.organizer.text].join(' ')}
+function fillSelects(){
+  $('#fSubj').innerHTML=SUBJECTS.map(([k,n,on])=>`<option value="${k}"${on?'':' disabled'}>${esc(n)}${on?'':' (준비 중)'}</option>`).join('');$('#fSubj').value=SUBJ;
+  const doms=D.curriculum.domains;
+  $('#fDom').innerHTML=`<option value="">전체</option>`+doms.map(d=>`<option value="${d.no}">(${d.no}) ${esc(d.name)}</option>`).join('');
+  $('#fDom').value=F.dom;
+  const us=F.dom?(doms.find(d=>String(d.no)===String(F.dom))||{}).units||[]:doms.flatMap(d=>d.units||[]);
+  $('#fUnit').innerHTML=`<option value="">전체</option>`+us.map(u=>`<option>${esc(u.name)}</option>`).join('');
+  if(!us.some(u=>u.name===F.unit))F.unit='';
+  $('#fUnit').value=F.unit;$('#fq').value=F.q;$('#fqq').checked=F.qq;
+}
+function renderList(){
+  const doms=D.curriculum.domains,q=F.q.trim(),nq=norm(q);
+  let rows=[];
+  for(const d of doms){if(!q&&F.dom&&String(d.no)!==String(F.dom))continue;
+    for(const u of (d.units||[])){if(!q&&F.unit&&u.name!==F.unit)continue;
+      for(const code of u.codes){const set=D.sets.find(s=>s.code===code);const std=d.standards.find(s=>s.code===code);if(!set)continue;
+        let hit=true,where='';
+        if(q){const base=norm([code,std.text,set.title,u.name,d.name,set.generalization].join(' '));hit=base.includes(nq);
+          if(!hit&&F.qq&&norm(setText(set)).includes(nq)){hit=true;where='발문에서 찾음'}}
+        if(hit)rows.push({d,u,set,std,where})}}}
+  $('#fcount').textContent=q?`‘${q}’ 검색 결과 ${rows.length}개${rows.length?'':' — 다른 낱말로 찾거나 ‘발문까지’를 켜 보세요'}`:`성취기준 ${rows.length}개`;
+  let h='',last='';
+  for(const r of rows){const g=`(${r.d.no}) ${r.d.name} › ${r.u.name}`;if(!q&&g!==last){h+=`<div class="fgrp">${esc(g)}</div>`;last=g}
+    const memo=(store.get(noteKey(r.set.code))||'').trim();
+    h+=`<button class="fit" data-code="${esc(r.set.code)}" aria-current="${r.set.code===cur}"><span class="fc">${esc(short(r.set.code))}</span><span class="ft">${hl(r.std.text,q)}${memo?'<span class="dot" aria-label="메모 있음"></span>':''}</span><span class="fs">${hl(r.set.title,q)}${q?` · ${esc(g)}`:''}${r.where?` · ${r.where}`:''}</span></button>`}
+  const el=$('#flist');el.innerHTML=h;math(el);
+}
+function openFinder(on){$('#finder').classList.toggle('closed',!on);$('#fClose').hidden=!cur;if(on){window.scrollTo({top:0});}}
+function crumb(){const set=D.sets.find(s=>s.code===cur);const d=domOf(cur);
+  $('#where').innerHTML=`<span>${esc(D.curriculum.subject)} › (${d.no}) ${esc(d.name)} › ${esc(set.unit)} · ${esc(short(cur))}</span><b>${esc(set.title)}</b>`;math($('#where'));
+  const i=D.sets.findIndex(s=>s.code===cur);$('#navPrev').disabled=i<=0;$('#navNext').disabled=i>=D.sets.length-1}
+function waitChip(q){return `<button class="wait" data-wait="${q.wait}" data-mode="${esc(q.mode)}" data-tip="wait" title="눌러서 기다림 타이머 시작">기다림 ${q.wait>=60?Math.round(q.wait/60)+'분':q.wait+'초'} · ${esc(q.mode)}</button>`}
+/* 그림: 정적 SVG + 슬라이더 프레임은 빌드 때 계산해 둔 것을 바꿔 끼운다 */
+function figHTML(set,ref,where){
+  if(!ref)return '';const f=set.figures.find(x=>x.id===ref.id);if(!f)return '';
+  const body=`<figure class="fig" data-fig="${esc(f.id)}"><div class="panels">${f.panels.map((p,i)=>`<div class="pn" data-p="${i}">${p.label?`<div class="pl">${esc(p.label)}</div>`:''}${p.svg}${p.slider?`<div class="slide"><label class="note" for="${where}-${f.id}-${i}">${esc(p.slider.name)}</label><input type="range" id="${where}-${f.id}-${i}" min="0" max="${p.slider.frames.length-1}" step="1" value="0"><div class="rd"></div></div>`:''}</div>`).join('')}</div>${f.caption?`<figcaption>${esc(f.caption)}</figcaption>`:''}</figure>`;
+  return ref.open?body:`<details class="figbox"><summary>그림 보기</summary>${body}</details>`;
+}
+function wireFigs(root,set){
+  root.querySelectorAll('figure.fig').forEach(fig=>{
+    const f=set.figures.find(x=>x.id===fig.dataset.fig);if(!f)return;
+    fig.querySelectorAll('.pn').forEach(pn=>{
+      const p=f.panels[+pn.dataset.p];if(!p.slider)return;
+      const inp=pn.querySelector('input'),rd=pn.querySelector('.rd'),gc=pn.querySelector('.dynclip'),gt=pn.querySelector('.dyntop');
+      const show=i=>{const fr=p.slider.frames[i];gc.innerHTML=fr.clip;gt.innerHTML=fr.top;rd.innerHTML=fr.read.map(r=>`<span>${esc(r[0])} <b>${esc(r[1])}</b></span>`).join('')};
+      inp.addEventListener('input',()=>show(+inp.value));show(0);
+    });
+  });
+}
+function qCard(q,set){
+  const core=set.ladder.target===q.id,cq=q.role==='큰 질문 잇기';
+  const ph=phrase(null,q.idea);
+  let h=`<article class="card q${core?' core':''}${cq?' cq':''}" data-qid="${esc(q.id)}"><div class="head"><span><span class="badge${core?' b':''}" data-tip="role:${esc(q.role)}" tabindex="0">${esc(q.role)}</span>${ROLE_SRC[q.role]?`<span class="note">근거: ${esc(ROLE_SRC[q.role])}</span>`:''}</span><button class="pick" data-q="${esc(q.id)}" aria-pressed="false">담기</button></div><div style="margin-top:6px"><span class="ichip" data-tip="idea" tabindex="0">핵심 아이디어 · ${esc(ph.label)}</span></div>`;
+  h+=`<div class="txt">${esc(q.text)}</div>`;
+  if(q.options){h+=`<ol class="opts" data-q="${esc(q.id)}">${q.options.map((o,i)=>`<li data-i="${i+1}">${esc(o)}<span class="why" hidden>${esc(q.why[i])}${q.rebut&&q.rebut[i]&&q.rebut[i]!=='정답'?`<br><i>되묻기</i> ${esc(q.rebut[i])}`:''}</span></li>`).join('')}</ol><button class="btn sm reveal" data-q="${esc(q.id)}" style="margin-top:8px">정답과 되묻기 보기</button>`}
+  h+=`<div class="meta">${waitChip(q)}<span data-tip="kind:${esc(q.kind)}" tabindex="0">${esc(q.kind)} 질문</span><span data-tip="paul:${esc(q.paul)}" tabindex="0">${esc(q.paul)}</span><span data-tip="cat:${esc(q.cat)}" tabindex="0">${esc(q.cat)}</span><span>${esc(q.id)}${core?' · 핵심 질문(비계는 칠판)':''}</span></div>`;
+  h+=figHTML(set,q.fig,'q'+q.id);
+  if(q.expect){h+=`<details><summary>예상 반응</summary><ul class="ex">${q.expect.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></details>`}
+  if(q.miss&&!q.options){h+=`<details open><summary><span data-tip="rebut" tabindex="0">오개념이 나오면 · 되묻기</span></summary><ul class="rebut">${q.miss.map((m,i)=>`<li><span class="say">학생: “${esc(m)}”</span><span class="ask">${esc((q.rebut||[])[i]||'')}</span></li>`).join('')}</ul></details>`}
+  if(q.help)h+=`<p class="help">막히면: ${esc(q.help)}</p>`;
+  if(q.bridge)h+=`<div class="bridge"><b data-tip="bridge" tabindex="0">핵심 아이디어로 잇기</b>${esc(q.bridge)}</div>`;
+  return h+'</article>';
+}
+function side(set){
+  const dom=domOf(set.code);
+  const std=dom.standards.find(s=>s.code===set.code);
+  const ex=dom.explanations.filter(e=>e.codes.includes(set.code));
+  const cons=dom.considerations.filter(c=>set.guard.includes(c.id));
+  const other=dom.explanations.filter(e=>set.guard.includes(e.id)&&!e.codes.includes(set.code));
+  let h=`<section><h3>교육과정 근거</h3><p class="src"><b>출처</b>${esc(D.curriculum.source)}</p><p><span class="badge">원문</span>[${esc(std.code)}] ${esc(std.text)}</p><button class="btn sm pri pbtn" data-prompt>AI 프롬프트 만들기</button><p class="note">아래 해설·고려 사항·핵심 아이디어·용어를 담은 프롬프트를 만들어 생성형 AI 채팅창에 붙여 넣을 수 있습니다.</p></section>`;
+  if(ex.length||other.length)h+=`<section><h3>성취기준 해설</h3>${[...ex,...other].map(e=>`<p class="cons hard"><span class="badge">${esc(e.id)}</span>${esc(e.text)}</p>`).join('')}</section>`;
+  h+=`<section><h3>적용 시 고려 사항</h3><p class="note">고려 사항은 원문에 영역 단위로만 적혀 있어, 이 성취기준과의 연결은 분석입니다.</p>${cons.map(c=>`<div class="cons ${c.kind}"><span class="badge${c.kind==='hard'?' y':''}" data-tip="cons:${c.kind}" tabindex="0">${esc(CONS_LABEL[c.kind])}</span><span class="note">${esc(c.id)}</span><div>${esc(c.text)}</div></div>`).join('')}</section>`;
+  h+=`<section><h3>용어와 기호 (${esc(dom.name)})</h3><div class="terms">${dom.terms.map(t=>`<span>${esc(t)}</span>`).join('')}</div>${dom.class_terms.length?`<p class="note">교수·학습 상황에서만: ${esc(dom.class_terms.join(', '))}</p>`:''}</section>`;
+  h+=`<section><h3>메모</h3><textarea id="memo" placeholder="이 성취기준의 발문에 대한 의견이나 수업 뒤 기록을 적어 두세요. 이 브라우저에만 저장되고, 설정의 ‘메모 모아 복사’로 한꺼번에 가져갈 수 있습니다.">${esc(store.get(noteKey(set.code))||'')}</textarea></section>`;
+  return h;
+}
+/* 교육과정 근거를 담은 AI 프롬프트 — 역할·맥락·요청·제약·예시 5칸 */
+const P_PURPOSE={
+ q:['소크라테스식 발문 더 만들기',`위 성취기준으로 한 차시(50분) 수업의 소크라테스식 발문을 만들어 줘.
+1. 도입 2개, 전개 3개, 정리 2개로 나누고, 발문마다 끌어내려는 추론을 한 줄로 적어 줘.
+2. 전개의 핵심 발문 하나에는 학생이 막혔을 때 쓸 3단계 비계(넓게 다시 묻기 → 범위 좁히기 → 구체적 단서)와 원래 질문으로 돌아가는 말을 붙여 줘. 비계가 학생 대신 답을 말해 주면 안 된다.
+3. 발문마다 예상 반응과, 오개념이 나왔을 때 되물을 질문을 하나씩 적어 줘.
+4. 정리 발문 하나는 이 영역의 핵심 아이디어와 이어지게 해 줘.`],
+ f:['형성평가 문항 만들기',`위 성취기준의 도달 여부를 확인하는 형성평가 문항 3개를 만들어 줘.
+1. 선택형 1개(오답 선지마다 어떤 오개념을 드러내는지 적기), 단답형 1개, 서술형 1개로 한다.
+2. 문항마다 정답 또는 예시 답안과 채점 기준을 적어 줘.
+3. 문항마다 근거로 삼은 성취기준·해설·고려 사항 번호를 밝혀 줘.`],
+ b:['최소 성취수준 보장 지도 자료',`위 성취기준에서 최소 성취수준에 이르지 못할 우려가 있는 학생을 위한 지도 자료를 만들어 줘.
+1. 이 성취기준의 가장 기본이 되는 개념을 확인하는 기초 질문 1개와, 하나씩 보여 줄 힌트 3개를 만든다.
+2. 기초 질문을 해결한 뒤 풀어 볼 확인 문항 2개를 정답과 함께 만든다.
+3. 학생이 자주 막히는 지점과 그때 교사가 건넬 말을 짧게 적어 줘.`],
+ w:['탐구 활동지 만들기',`위 성취기준으로 학생이 짝이나 모둠과 함께 탐구하는 활동지를 만들어 줘.
+1. 도입-탐구-정리 순서로, 학생이 스스로 규칙이나 성질을 발견하도록 질문을 단계적으로 배치해 줘.
+2. 활동지 마지막에 자기 평가 문항 2개를 넣어 줘.
+3. 교사용 예시 답안과 지도 유의점은 따로 적어 줘.`],
+ x:['직접 쓰기','(여기에 부탁할 내용을 적으세요.)']};
+function buildPrompt(set,o){
+  const c=D.curriculum,dom=domOf(set.code),std=dom.standards.find(s=>s.code===set.code);
+  const ex=dom.explanations.filter(e=>e.codes.includes(set.code));
+  const other=dom.explanations.filter(e=>set.guard.includes(e.id)&&!e.codes.includes(set.code));
+  const cons=dom.considerations.filter(c=>set.guard.includes(c.id));
+  const know=(c.knowledge||{})[dom.name]||[];
+  const foc=set.focus.map(id=>phrase(dom,id).label).filter(Boolean);
+  const core=set.questions.find(q=>q.id===set.ladder.target);
+  const L=[];
+  L.push('## 역할',`너는 2022 개정 수학과 교육과정을 잘 아는 고등학교 「${c.subject}」 교사이자 수업 설계 도우미다.`,'');
+  L.push('## 맥락: 교육과정 근거',`출처: ${c.source}`,`과목: ${c.subject}${c.type?` (${c.type})`:''} / 영역: (${dom.no}) ${dom.name} / 단원: ${set.unit}`);
+  if(o.cls)L.push(`우리 반 상황: ${o.cls}`);
+  L.push('',`### 성취기준`,`[${std.code}] ${std.text}`);
+  if(ex.length||other.length){L.push('','### 성취기준 해설');for(const e of ex)L.push(`- ${e.text}`);for(const e of other)L.push(`- (관련 성취기준 [${e.codes.join('], [')}]의 해설) ${e.text}`)}
+  if(cons.length){L.push('','### 성취기준 적용 시 고려 사항','원문에는 영역 단위로 적혀 있다. 이 성취기준과의 연결은 질문 징검다리의 분석이다.');for(const k of cons)L.push(`- [${CONS_LABEL[k.kind]}] ${k.text}`)}
+  L.push('','### 이 영역의 핵심 아이디어',dom.idea);
+  if(foc.length)L.push(`이 차시가 맡는 부분: ${foc.join(' / ')}`);
+  if(know.length)L.push('','### 내용 요소 (지식·이해)',know.join(' / '));
+  if(c.skills&&c.skills.length)L.push('','### 과정·기능 (과목 전체)',c.skills.join(' / '));
+  if(c.values&&c.values.length)L.push('','### 가치·태도 (과목 전체)',c.values.join(' / '));
+  L.push('','### 이 영역에서 다루는 용어와 기호',dom.terms.join(', ')+(dom.class_terms.length?`\n(교수·학습 상황에서만 쓸 수 있는 것: ${dom.class_terms.join(', ')})`:''));
+  L.push('','### 이 차시의 설계',`일반화: ${set.generalization}`,`학생이 직접 해야 할 추론: ${set.problematic}`);
+  if(o.qs){L.push('','### 참고: 질문 징검다리에 이미 있는 발문');for(const q of set.questions)L.push(`- (${q.phase}·${q.role}) ${q.text}`);L.push(`- (기초 질문) ${set.basic.text}`)}
+  L.push('','## 요청',o.req,'');
+  L.push('## 제약',
+   '- 위 성취기준, 성취기준 해설, 적용 시 고려 사항의 범위를 넘지 않는다. ‘넘지 않기’로 표시한 항목은 반드시 지킨다.',
+   '- 용어와 기호는 위 목록에 있는 것을 쓴다. 목록 밖의 용어가 꼭 필요하면 그렇다고 밝힌다.',
+   '- 실제 값과 정확한 식을 쓰고, 다른 과목에서 오개념이 생길 만한 단순화는 하지 않는다.',
+   '- 실생활 맥락의 수치가 실제 자료가 아니면 ‘~라고 하자’ 또는 ‘가상의’라고 밝힌다. 실제 자료를 쓰면 기준 연도와 출처를 적는다.',
+   '- 수식은 $ 기호 사이에 LaTeX로 쓴다.',
+   '- 한국어로 쓰고, 학생에게 묻는 말은 “~일까?”, “~해 보자”처럼 수업 말투로 쓴다.','');
+  if(core)L.push('## 예시: 이 성취기준의 핵심 발문','(질문 징검다리 화면의 그림을 전제로 한 발문일 수 있다. 말투와 깊이를 맞추는 참고로만 쓰고 그대로 옮기지 않는다.)',core.text);
+  return L.join('\n');
+}
+function openPrompt(){
+  const set=D.sets.find(s=>s.code===cur);
+  let st={p:'q',qs:false};try{Object.assign(st,JSON.parse(store.get('balmun-prompt')||'{}'))}catch(e){}
+  if(!P_PURPOSE[st.p])st.p='q';
+  $('#dlgBody').innerHTML=`<h3>교육과정 근거를 담은 AI 프롬프트</h3><p class="note">[${esc(set.code)}] 성취기준 원문과 해설·고려 사항·핵심 아이디어·용어를 담았습니다. 고른 뒤 복사해 생성형 AI 채팅창에 붙여 넣으세요.</p>
+  <div class="pgrid"><label class="fsel">무엇을 부탁할까요<select id="pPurpose">${Object.entries(P_PURPOSE).map(([k,v])=>`<option value="${k}">${esc(v[0])}</option>`).join('')}</select></label>
+  <label class="fsel">우리 반 상황 (선택)<input type="text" id="pClass" placeholder="예) 2학년, 그래프 해석을 어려워함" value="${esc(store.get('balmun-prompt-class')||'')}"></label></div>
+  <label class="fchk"><input type="checkbox" id="pQs"> 이 사이트의 발문도 참고로 넣기</label>
+  <textarea id="pText" aria-label="프롬프트 내용" spellcheck="false"></textarea>
+  <div class="pbar"><button class="btn pri" id="pCopy">프롬프트 복사</button><span class="note" id="pCount"></span></div>
+  <p class="note">고른 항목을 바꾸면 글이 다시 만들어집니다. 학생 이름 같은 개인정보는 넣지 마세요. AI가 만든 결과는 위 원문 근거와 맞는지 꼭 확인하세요.</p>`;
+  const sel=$('#pPurpose'),cls=$('#pClass'),qs=$('#pQs'),ta=$('#pText'),cnt=$('#pCount');
+  sel.value=st.p;qs.checked=!!st.qs;
+  const upd=()=>{ta.value=buildPrompt(set,{req:P_PURPOSE[sel.value][1],cls:cls.value.trim(),qs:qs.checked});cnt.textContent=`${ta.value.length.toLocaleString()}자`;
+    store.set('balmun-prompt',JSON.stringify({p:sel.value,qs:qs.checked}));store.set('balmun-prompt-class',cls.value)};
+  sel.onchange=upd;qs.onchange=upd;cls.onchange=upd;ta.oninput=()=>cnt.textContent=`${ta.value.length.toLocaleString()}자`;upd();
+  $('#pCopy').onclick=async()=>{try{await navigator.clipboard.writeText(ta.value);toast('프롬프트를 복사했습니다. AI 채팅창에 붙여 넣으세요')}
+    catch(e){ta.focus();ta.select();toast('글이 선택되었습니다. 직접 복사해 주세요')}};
+  $('#dlg').showModal();
+}
+function ideaHTML(dom,focus){
+  let t=esc(dom.idea);
+  for(const id of focus){const p=phrase(dom,id);if(p&&p.match){const m=esc(p.match);t=t.replace(m,`<mark>${m}</mark>`)}}
+  return t;
+}
+window.BALMUN={data:()=>D,cur:()=>cur,buildPrompt,esc,math,figHTML,wireFigs,domOf,phrase,store,toast,ROLE_SRC,go:c=>go(c),waitChip};
+function render(){
+  const set=D.sets.find(s=>s.code===cur)||D.sets[0];cur=set.code;step=0;
+  const dom=domOf(set.code);
+  const std=dom.standards.find(s=>s.code===set.code);
+  const core=set.questions.find(q=>q.id===set.ladder.target);
+  const L=set.ladder;
+  let h=`<section class="board" id="sec-board" aria-label="칠판"><div class="bq"><b data-tip="bq" tabindex="0">(${dom.no}) ${esc(dom.name)} · 큰 질문</b><span>${esc(dom.bq)}</span></div>`;
+  h+=`<div class="code">[${esc(set.code)}]</div><div class="std">${esc(std.text)}<small>성취기준 원문</small></div><h2>${esc(set.title)}</h2>`;
+  h+=`<div class="core">${esc(core.text)}</div>${waitChip(core)}${figHTML(set,core.fig,'board')}`;
+  h+=`<div class="ladder" id="ladder"></div><div class="ctl"><button class="btn go" id="next" data-tip="ladder">막혔을 때: 1단 열기</button><button class="btn" id="reset">처음 질문으로</button></div></section>`;
+  h+=`<div class="grid"><div>`;
+  h+=`<section class="card design" id="sec-design"><dl><dt>이 차시가 향하는 핵심 아이디어 (형광 표시가 이 차시의 몫)</dt><dd class="idea">${ideaHTML(dom,set.focus)}</dd>`;
+  h+=`<dt>이 차시의 일반화</dt><dd>${esc(set.generalization)}</dd><dt>학생이 직접 해야 할 추론 (비계가 대신하지 않을 것)</dt><dd>${esc(set.problematic)}</dd>`;
+  h+=`<dt><span data-tip="org" tabindex="0">선행조직자</span> <span class="badge" data-tip="org:${esc(set.organizer.type)}" tabindex="0">${esc(set.organizer.type)}</span></dt><dd><div class="org">${esc(set.organizer.text)}</div><div class="note" style="margin-top:6px">정착 지식: ${esc(set.organizer.anchor)}</div></dd>`;
+  h+=`<dt>준비</dt><dd>${esc(set.materials)}</dd>${set.note?`<dt>주의</dt><dd>${esc(set.note)}</dd>`:''}</dl><div class="pbar"><button class="btn sm" data-prompt>이 성취기준으로 AI 프롬프트 만들기</button></div></section>`;
+  for(const ph of ['도입','전개','정리']){
+    const qs=set.questions.filter(q=>q.phase===ph);
+    const sub={도입:'선행조직자 · 동기 · 목표',전개:'개념 탐구 · 점진적 분화 · 점검',정리:'통합적 조정 · 일반화 · 전이 · 큰 질문 잇기'}[ph];
+    h+=`<section class="phase" id="sec-${{도입:'intro',전개:'dev',정리:'close'}[ph]}"><h3>${ph}<span>${sub}</span></h3><div class="qs">${qs.map(q=>qCard(q,set)).join('')}</div></section>`;
+  }
+  const b=set.basic;
+  h+=`<section class="phase" id="sec-basic"><h3><span data-tip="basic" tabindex="0" style="font:inherit;color:inherit">최소 성취수준 기초 질문</span><span>같은 성취기준의 E수준 입구</span></h3><article class="card basic"><div class="head" style="display:flex;justify-content:flex-end"><button class="pick" data-q="BASIC" aria-pressed="false">담기</button></div><div class="txt" style="font-family:'Gowun Batang',serif;font-size:18px">${esc(b.text)}</div><div class="meta"><button class="wait" data-wait="3" data-mode="개별 응답" data-tip="wait">기다림 3초 · 개별 응답</button></div>${figHTML(set,b.fig,'basic')}`;
+  h+=`<div id="hints">${b.hints.map((t,i)=>`<p class="help" data-h="${i}" hidden>힌트 ${i+1}: ${esc(t)}</p>`).join('')}</div><button class="btn sm" id="hintBtn" style="margin-top:8px">힌트 하나 보기</button>`;
+  h+=`<details><summary>기대 반응</summary><p>${esc(b.expect)}</p></details><p class="src"><b>출처</b>${esc(b.source)}</p></article></section>`;
+  h+=`</div><aside class="side card" id="sec-side">${side(set)}</aside></div>`;
+  const m=$('#main');m.innerHTML=h;math(m);crumb();wireFigs(m,set);
+  const rungs=[['1단 · 넓게 다시 묻기',L.l1],['2단 · 범위 좁히기',L.l2],['3단 · 구체적 단서',L.l3],['돌아가기 · 원래 질문으로',L.back]];
+  const lad=$('#ladder'),nx=$('#next');
+  nx.onclick=()=>{if(step>=4)return;const [t,x]=rungs[step];const d=document.createElement('div');d.className='rung';
+    d.innerHTML=`<b>${esc(t)}</b>${esc(x)}`+(step===2&&L.fig?figHTML(set,{id:L.fig.id,open:true},'lad'):'');lad.appendChild(d);math(d);wireFigs(d,set);step++;
+    nx.textContent=step<3?`아직 막히면: ${step+1}단 열기`:step===3?'원래 질문으로 돌아가기':'사다리 끝';nx.disabled=step>=4};
+  $('#reset').onclick=()=>{lad.innerHTML='';step=0;nx.disabled=false;nx.textContent='막혔을 때: 1단 열기'};
+  let hi=0;$('#hintBtn').onclick=()=>{const p=document.querySelector(`[data-h="${hi}"]`);if(p){p.hidden=false;hi++}if(hi>=b.hints.length)$('#hintBtn').disabled=true};
+  m.querySelectorAll('.reveal').forEach(btn=>btn.onclick=()=>{const q=set.questions.find(x=>x.id===btn.dataset.q);const ol=m.querySelector(`ol[data-q="${q.id}"]`);
+    ol.classList.add('shown');ol.querySelectorAll('li').forEach(li=>{li.querySelector('.why').hidden=false;if(+li.dataset.i===q.answer)li.classList.add('ok')});btn.remove()});
+  const memo=$('#memo');memo.oninput=()=>{store.set(noteKey(cur),memo.value);countNotes()};
+  m.querySelectorAll('[data-prompt]').forEach(b=>b.onclick=openPrompt);
+  document.dispatchEvent(new CustomEvent('balmun:render'));
+}
+function go(code){cur=code;render();renderList();openFinder(false);try{history.replaceState(null,'','#'+hashOf(code))}catch(e){location.hash=hashOf(code)}window.scrollTo({top:0})}
+function fromHash(){const h=location.hash.slice(1);const s=D.sets.find(s=>hashOf(s.code)===h);return s?s.code:null}
+function setHash(code){try{history.replaceState(null,'','#'+hashOf(code))}catch(e){location.hash=hashOf(code)}}
+function loadSubject(key){
+  const sub=SUBJECTS.find(x=>x[0]===key&&x[2])||SUBJECTS.find(x=>x[0]==='calculus1');key=sub[0];
+  const got=CACHE[key]?Promise.resolve(CACHE[key]):fetch(`data/${key}.json`).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()});
+  return got.then(j=>{CACHE[key]=j;D=j;SUBJ=key;store.set('balmun-subj',key);loadF();
+    $('#subjTag').textContent=D.curriculum.subject;document.title=`질문 징검다리 · ${D.curriculum.subject}`;
+    $('#foot').innerHTML=`<p>${esc(D.curriculum.status_note)}</p><p>질문 은행: 2022 개정 수학과 교육과정의 성취기준·해설·고려 사항 범위 안에서 작성. 최소 성취수준 기초 질문은 한국교육과정평가원 최소 성취수준 보장지도 자료의 패턴만 참고해 자체 작성했습니다. 그래프와 그림은 식에서 직접 그렸습니다.</p><p>made by 강원고 지쌤 · 질문 징검다리 ${APP_VERSION} · <a href="manual.html">사용 설명서</a></p>`;
+    return j})}
+function showSubject(key,want,finder){return loadSubject(key).then(()=>{const w=want&&D.sets.find(s=>s.code===want||hashOf(s.code)===want);cur=w?w.code:D.sets[0].code;fillSelects();render();renderList();countNotes();openFinder(finder);if(location.hash.slice(1)||!finder)setHash(cur)})}
+$('#flist').addEventListener('click',e=>{const b=e.target.closest('.fit');if(b)go(b.dataset.code)});
+$('#fSubj').onchange=e=>{showSubject(e.target.value,null,true).then(()=>{setHash(cur);toast(`${D.curriculum.subject} 성취기준 ${D.sets.length}개를 불러왔습니다`)}).catch(()=>toast('이 과목은 아직 불러올 수 없습니다'))};
+$('#fDom').onchange=e=>{F.dom=e.target.value;F.unit='';F.q='';saveF();fillSelects();renderList()};
+$('#fUnit').onchange=e=>{F.unit=e.target.value;F.q='';$('#fq').value='';saveF();renderList()};
+$('#fq').oninput=e=>{F.q=e.target.value;saveF();renderList()};
+$('#fqq').onchange=e=>{F.qq=e.target.checked;saveF();renderList()};
+$('#fOpen').onclick=()=>{renderList();openFinder(true);$('#fq').focus({preventScroll:true})};
+$('#fClose').onclick=()=>openFinder(false);
+$('#navPrev').onclick=()=>{const i=D.sets.findIndex(s=>s.code===cur);if(i>0)go(D.sets[i-1].code)};
+$('#navNext').onclick=()=>{const i=D.sets.findIndex(s=>s.code===cur);if(i<D.sets.length-1)go(D.sets[i+1].code)};
+$('#copyNotes').onclick=async()=>{
+  const lines=D.sets.map(s=>[s.code,(store.get(noteKey(s.code))||'').trim()]).filter(x=>x[1]).map(([c,n])=>`[${c}] ${n}`);
+  const text=lines.length?`질문 징검다리 ${D.curriculum.subject} 메모\n\n${lines.join('\n\n')}`:'';
+  if(!text){toast('아직 적은 메모가 없습니다');return}
+  try{await navigator.clipboard.writeText(text);toast('메모를 복사했습니다. 원하는 곳에 붙여 넣으세요')}
+  catch(e){$('#dlgBody').innerHTML=`<h3>메모를 직접 복사해 주세요</h3><textarea readonly style="min-height:240px">${esc(text)}</textarea>`;$('#dlg').showModal()}
+};
+$('#legendBtn').onclick=()=>{$('#dlgBody').innerHTML=`<h3>태그 읽는 법</h3>
+<p><span class="badge b">큰 질문</span>영역의 핵심 아이디어를 학생용 질문으로 바꾼 것입니다. 칠판 맨 위에 늘 두고, 정리 단계의 ‘큰 질문 잇기’로 차시마다 답을 하나씩 보탭니다.</p>
+<p><span class="ichip">핵심 아이디어 · …</span> 모든 질문이 향하는 핵심 아이디어 구절입니다. 질문 몇 개만 골라 써도 학생의 답 뒤에 ‘핵심 아이디어로 잇기’를 물으면 같은 목표로 모입니다.</p>
+<p><span class="badge">되묻기</span>학생이 오개념을 말하면 ‘틀렸다’고 하지 않고, 그 주장대로라면 어떻게 되는지 따라가게 하는 질문입니다. 점검(hinge) 문항은 오답 선택지마다 되묻기가 있습니다.</p>
+<p><span class="badge">역할</span>도입: 선행지식 활성화(오수벨 선행조직자) · 예측·인지 갈등 · 관련성(ARCS) · 목표 설정 / 전개: 핵심 탐구 · 점진적 분화(오수벨) · 점검(hinge, 전원 동시 응답) / 정리: 통합적 조정(오수벨) · 일반화 · 전이 · 성찰·가치 · 큰 질문 잇기</p>
+<p><span class="badge">질문 유형</span>사실적·개념적·논쟁적 질문(교육청 안내 용어)과 Paul의 소크라테스식 질문 유형(명료화·가정·근거·관점·함의·목적·개념·질문)</p>
+<p><span class="badge">기다림</span>질문 뒤 학생이 생각하는 시간입니다. 학생이 답한 뒤에도 3초 멈춘 다음 반응합니다. 20초 이상은 쓰기나 짝 활동으로 채웁니다.</p>
+<p><span class="badge b">비계</span>막힌 학생에게 1단 → 2단 → 3단 순서로 하나씩만 꺼내고, 풀리면 바로 ‘돌아가기’로 원래 질문을 다시 묻습니다. 비계는 답을 주지 않습니다.</p>
+<p><span class="badge y">넘지 않기</span>성취기준 해설·고려 사항의 범위 제한입니다. 발문이 이 선을 넘지 않게 합니다.</p>`;$('#dlg').showModal()};
+$('#dlgClose').onclick=()=>$('#dlg').close();
+window.addEventListener('hashchange',()=>{const h=location.hash.slice(1);const k=subjOfHash(h);if(!k||!D)return;
+  if(k!==SUBJ){loadSubject(k).then(()=>{const c=fromHash();if(c){cur=c;fillSelects();render();renderList();countNotes();openFinder(false)}});return}
+  const c=fromHash();if(c&&c!==cur){cur=c;render();renderList()}});
+{const h=location.hash.slice(1);const hk=subjOfHash(h);
+ showSubject(hk||store.get('balmun-subj')||'common1',h,!hk)
+  .catch(e=>{console.error(e);$('#main').innerHTML='<p class="note">질문 은행 파일을 불러오지 못했습니다. 새로 고침해 주세요.</p>'})}
+}
+</script>
+<script src="ux.js"></script>
+</body>
+</html>
