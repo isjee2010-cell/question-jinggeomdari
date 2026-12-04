@@ -1,0 +1,399 @@
+# 미적분Ⅱ (2) 미분법 — 여러 가지 함수의 미분 (02-01 ~ 02-04)
+- code: 12미적Ⅱ-02-01
+  title: 지수함수와 로그함수의 미분
+  generalization: 수 $e=\lim_{x\to 0}(1+x)^{\frac{1}{x}}=2.718\cdots$를 밑으로 하는 지수함수 $e^x$는 도함수가 자기 자신이고, 자연로그 $\ln x$의 도함수는 $\frac{1}{x}$이다. 극한 $\lim_{x\to 0}\frac{\ln(1+x)}{x}=1$과 $\lim_{x\to 0}\frac{e^x-1}{x}=1$이 그 근거이며, 일반적인 밑 $a$에 대해서는 $(a^x)'=a^x\ln a$, $(\log_a x)'=\frac{1}{x\ln a}$이다.
+  problematic: 지수함수의 도함수가 자기 자신의 상수배가 되는 이유를 탐구하고, 그 상수가 1이 되는 밑 $e$의 의미를 추론
+  organizer:
+    type: 설명형
+    anchor: 대수의 지수함수와 로그함수, 미적분Ⅰ의 도함수의 정의
+    text: 미적분Ⅰ에서는 다항함수만 미분했다. 그런데 세균의 수나 방사성 물질의 양처럼 지수함수로 나타나는 변화도 많다. $y=2^x$의 접선의 기울기는 어떻게 구할까? 도함수의 정의에 넣어 보면 $2^x$에 $\frac{2^h-1}{h}$의 극한을 곱한 꼴이 나온다. 오늘은 이 극한이 1이 되는 특별한 밑 $e$를 찾고 지수함수와 로그함수를 미분한다.
+  materials: 공학 도구(극한값 계산, 그래프)
+  guard: [해설 2-1, 고려 2-1, 고려 2-4]
+  questions:
+    - id: A1
+      phase: 도입
+      role: 선행지식 활성화
+      text: 미적분Ⅰ에서 배운 도함수의 정의를 써 보고, 정의를 이용해 $f(x)=x^2$의 도함수를 구해 보자.
+      kind: 사실적
+      paul: 명료화
+      cat: 지식·이해
+      wait: 30
+      mode: 멈춤 후 지명
+      expect: [$f'(x)=\lim_{h\to 0}\frac{f(x+h)-f(x)}{h}$이다, $f'(x)=\lim_{h\to 0}(2x+h)=2x$이다]
+    - id: A2
+      phase: 도입
+      role: 예측·인지 갈등
+      text: $f(x)=2^x$를 정의에 넣으면 $f'(x)=2^x\times\lim_{h\to 0}\frac{2^h-1}{h}$이 된다. 공학 도구로 $h=0.01$일 때 $\frac{2^h-1}{h}$과 $\frac{3^h-1}{h}$의 값을 구해 보자. 이 값이 1이 되는 밑은 어디쯤 있을까?
+      kind: 개념적
+      paul: 가정
+      cat: 과정·기능
+      wait: 45
+      mode: 짝 후 지명
+      expect: [$\frac{2^h-1}{h}$은 약 $0.696$이다, $\frac{3^h-1}{h}$은 약 $1.105$이다, 이 값이 1이 되는 밑은 2와 3 사이에 있을 것이다]
+    - id: B1
+      phase: 전개
+      role: 핵심 탐구
+      text: $(1+x)^{\frac{1}{x}}$의 값을 $x=0.1,\ 0.01,\ 0.001$일 때 구해 보자. 이 값이 가까워지는 수를 $e$라 하고 $\ln x=\log_e x$라 할 때, $\lim_{x\to 0}\frac{\ln(1+x)}{x}=1$과 $\lim_{h\to 0}\frac{e^h-1}{h}=1$을 차례로 설명하고 $(e^x)'=e^x$를 이끌어 보자.
+      kind: 개념적
+      paul: 근거
+      cat: 과정·기능
+      wait: 90
+      mode: 쓰기 후 공유
+      expect: [$2.594,\ 2.705,\ 2.717$쯤으로 $e=2.718\cdots$에 가까워진다, $\frac{\ln(1+x)}{x}=\ln(1+x)^{\frac{1}{x}}$이므로 극한은 $\ln e=1$이다, $e^h-1=t$로 놓으면 $h=\ln(1+t)$이므로 $\lim_{h\to 0}\frac{e^h-1}{h}=\lim_{t\to 0}\frac{t}{\ln(1+t)}=1$이다, 따라서 $(e^x)'=e^x\times 1=e^x$이다]
+    - id: B2
+      phase: 전개
+      role: 점진적 분화
+      text: $\lim_{t\to 0}\frac{\ln(1+t)}{t}=1$을 이용해 $y=\ln x$의 도함수를 정의로 구해 보자. 또 $2^h=e^{h\ln 2}$임을 이용해 $\lim_{h\to 0}\frac{2^h-1}{h}=\ln 2$임을 설명하고 A2에서 구한 값과 비교해 보자.
+      kind: 개념적
+      paul: 관점
+      cat: 과정·기능
+      wait: 90
+      mode: 쓰기 후 공유
+      expect: [$\frac{\ln(x+h)-\ln x}{h}=\frac{1}{x}\times\frac{\ln\left(1+\frac{h}{x}\right)}{\frac{h}{x}}$이므로 $(\ln x)'=\frac{1}{x}$이다, $\frac{2^h-1}{h}=\frac{e^{h\ln 2}-1}{h\ln 2}\times\ln 2$이므로 극한은 $\ln 2=0.693\cdots$이다, A2의 값 $0.696$은 $h=0.01$일 때의 근삿값이어서 $\ln 2$에 가깝다, 같은 방법으로 $(a^x)'=a^x\ln a$이다]
+      miss: [$(2^x)'=x\times 2^{x-1}$이다]
+    - id: B3
+      phase: 전개
+      role: 점검(hinge)
+      text: $y=3^x$의 도함수로 옳은 것은?
+      kind: 사실적
+      paul: 명료화
+      cat: 지식·이해
+      wait: 30
+      mode: 동시 응답
+      options:
+        - $y'=x\times 3^{x-1}$
+        - $y'=3^x$
+        - $y'=\frac{3^x}{\ln 3}$
+        - $y'=3^x\ln 3$
+      answer: 4
+      why: [거듭제곱 함수의 미분법을 지수함수에 썼다, 모든 지수함수의 도함수가 자기 자신이라고 생각했다, 로그함수의 도함수 꼴과 혼동했다, 정답]
+    - id: C1
+      phase: 정리
+      role: 일반화
+      text: $e^x$, $\ln x$, $a^x$, $\log_a x$의 도함수를 정리하고, 밑이 $e$일 때 식이 가장 간단해지는 이유를 설명해 보자.
+      kind: 개념적
+      paul: 개념
+      cat: 지식·이해
+      wait: 60
+      mode: 쓰기 후 공유
+      expect: [$(e^x)'=e^x$이고 $(\ln x)'=\frac{1}{x}$이다, $(a^x)'=a^x\ln a$이고 $\log_a x=\frac{\ln x}{\ln a}$이므로 $(\log_a x)'=\frac{1}{x\ln a}$이다, $\ln e=1$이어서 밑이 $e$이면 곱해지는 상수가 1이 된다]
+    - id: C2
+      phase: 정리
+      role: 성찰·가치
+      text: 먹이와 공간이 충분한 환경의 세균 수나 방사성 물질의 양처럼, 변화율이 그때의 양에 비례하는 현상이 있다. 도함수가 자기 자신인 $e^x$가 이런 현상을 나타내는 데 어떤 도움이 될지 말해 보자.
+      kind: 논쟁적
+      paul: 함의
+      cat: 가치·태도
+      wait: 45
+      mode: 짝 후 지명
+      expect: [변화율과 양이 같은 $e^x$를 쓰면 ‘변화율이 양에 비례한다’는 관계를 간단한 식으로 나타낼 수 있다, 실제 세균 수는 먹이와 공간이 줄면 이 식에서 벗어나므로 식이 성립하는 조건을 함께 밝혀야 한다]
+  ladder:
+    target: B1
+    l1: $(1+x)^{\frac{1}{x}}$에 $x=0.1$을 넣어 계산해 보았니? 지금 어디까지 했는지 말해 보자.
+    l2: $x=0.1,\ 0.01,\ 0.001$일 때의 값을 표로 쓰면 어느 수에 가까워지니? 그 수를 $e$라 한다.
+    l3: 그림처럼 $y=e^x$의 그래프는 점 $(0,\ 1)$에서 접선의 기울기가 1이다. $\frac{e^h-1}{h}$이 바로 그 점에서의 평균변화율임을 확인해 보자.
+    back: 처음 질문으로 돌아가자. 두 극한을 차례로 설명하고 $(e^x)'=e^x$를 이끌어 보자.
+  basic:
+    text: $y=e^x+\ln x$를 미분해 보자.
+    hints: [합의 도함수는 도함수의 합이다., $(e^x)'=e^x$이고 $(\ln x)'=\frac{1}{x}$이다.]
+    expect: $y'=e^x+\frac{1}{x}$
+    source: 한국교육과정평가원의 최소 성취수준 보장지도 자료가 나오지 않은 진로 선택 과목이어서, 같은 기관 자료(ORM 2025-11-2)의 미적분Ⅰ 최소 성취 특성 패턴을 본떠 자체 작성
+
+- code: 12미적Ⅱ-02-02
+  title: 삼각함수의 덧셈정리
+  generalization: 두 각의 합과 차에 대한 삼각함숫값은 $\sin(\alpha\pm\beta)=\sin\alpha\cos\beta\pm\cos\alpha\sin\beta$, $\cos(\alpha\pm\beta)=\cos\alpha\cos\beta\mp\sin\alpha\sin\beta$, $\tan(\alpha\pm\beta)=\frac{\tan\alpha\pm\tan\beta}{1\mp\tan\alpha\tan\beta}$로 두 각 각각의 삼각함숫값으로 나타낼 수 있다. 덧셈정리는 단위원 위의 두 점 사이의 거리를 두 가지로 나타내어 증명하며, 특수각이 아닌 각의 삼각함숫값이나 두 직선이 이루는 각을 구하는 데 활용된다.
+  problematic: 각의 합에 대한 삼각함숫값이 함숫값의 합이 아닌 이유를 확인하고, 단위원에서 거리를 두 가지로 나타내어 덧셈정리를 추론
+  organizer:
+    type: 비교형
+    anchor: 대수의 삼각함수, 공통수학2의 두 점 사이의 거리, 대수의 코사인법칙
+    text: $\sin 30^\circ$와 $\sin 45^\circ$는 알지만 $\sin 75^\circ$는 바로 알 수 없다. $75^\circ=45^\circ+30^\circ$이니 두 값을 더하면 될까? 오늘은 두 각의 합과 차에 대한 삼각함숫값을 각각의 삼각함숫값으로 나타내는 덧셈정리를 만들고 활용한다. 이때 $\sec\theta=\frac{1}{\cos\theta}$, $\csc\theta=\frac{1}{\sin\theta}$, $\cot\theta=\frac{1}{\tan\theta}$도 함께 쓴다.
+  materials: 단위원이 그려진 활동지, 공학 도구
+  guard: [고려 2-1, 고려 2-4]
+  questions:
+    - id: A1
+      phase: 도입
+      role: 선행지식 활성화
+      text: $\sin\frac{\pi}{3}$, $\cos\frac{\pi}{3}$, $\tan\frac{\pi}{3}$의 값을 말해 보자. 또 $\sec\theta=\frac{1}{\cos\theta}$일 때 $\sec\frac{\pi}{3}$의 값은 얼마일까?
+      kind: 사실적
+      paul: 명료화
+      cat: 지식·이해
+      wait: 20
+      mode: 동시 응답
+      expect: [$\sin\frac{\pi}{3}=\frac{\sqrt{3}}{2}$이고 $\cos\frac{\pi}{3}=\frac{1}{2}$이며 $\tan\frac{\pi}{3}=\sqrt{3}$이다, $\sec\frac{\pi}{3}=2$이다]
+    - id: A2
+      phase: 도입
+      role: 예측·인지 갈등
+      text: $\sin 75^\circ=\sin(45^\circ+30^\circ)$를 $\sin 45^\circ+\sin 30^\circ$로 계산해도 될까? 그 값을 구해 사인함수의 값의 범위와 비교해 보자.
+      kind: 개념적
+      paul: 가정
+      cat: 지식·이해
+      wait: 30
+      mode: 짝 후 지명
+      expect: [$\sin 45^\circ+\sin 30^\circ=\frac{\sqrt{2}+1}{2}=1.207\cdots$이다, 사인함수의 값은 1보다 클 수 없으므로 이 계산은 틀렸다]
+      miss: [$\sin(\alpha+\beta)=\sin\alpha+\sin\beta$이다]
+    - id: B1
+      phase: 전개
+      role: 핵심 탐구
+      text: 그림처럼 단위원 위에 두 점 $\mathrm{P}(\cos\alpha,\ \sin\alpha)$와 $\mathrm{Q}(\cos\beta,\ \sin\beta)$를 잡자. $\overline{\mathrm{PQ}}^2$을 두 점 사이의 거리 공식과 코사인법칙으로 각각 나타내어 $\cos(\alpha-\beta)$에 대한 식을 이끌어 보자.
+      kind: 개념적
+      paul: 근거
+      cat: 과정·기능
+      wait: 90
+      mode: 쓰기 후 공유
+      expect: [거리 공식으로 $\overline{\mathrm{PQ}}^2=2-2(\cos\alpha\cos\beta+\sin\alpha\sin\beta)$이다, 코사인법칙으로 $\overline{\mathrm{PQ}}^2=1^2+1^2-2\cos(\alpha-\beta)$이다, 따라서 $\cos(\alpha-\beta)=\cos\alpha\cos\beta+\sin\alpha\sin\beta$이다]
+    - id: B2
+      phase: 전개
+      role: 점진적 분화
+      text: B1의 식에서 $\beta$ 대신 $-\beta$를 넣거나 $\alpha$ 대신 $\frac{\pi}{2}-\alpha$를 넣으면 어떤 식들이 나올까? 이를 이용해 $\sin 75^\circ$의 값을 구하고 A2의 값과 비교해 보자.
+      kind: 개념적
+      paul: 관점
+      cat: 과정·기능
+      wait: 90
+      mode: 쓰기 후 공유
+      expect: [$\cos(\alpha+\beta)=\cos\alpha\cos\beta-\sin\alpha\sin\beta$이다, $\cos\left(\frac{\pi}{2}-(\alpha+\beta)\right)=\sin(\alpha+\beta)$이므로 $\sin(\alpha+\beta)=\sin\alpha\cos\beta+\cos\alpha\sin\beta$이다, $\sin 75^\circ=\frac{\sqrt{6}+\sqrt{2}}{4}=0.965\cdots$로 1보다 작다]
+    - id: B3
+      phase: 전개
+      role: 점검(hinge)
+      text: $\cos 15^\circ$를 구하는 식으로 옳은 것은?
+      kind: 사실적
+      paul: 명료화
+      cat: 과정·기능
+      wait: 30
+      mode: 동시 응답
+      options:
+        - $\cos 45^\circ-\cos 30^\circ$
+        - $\cos 45^\circ\cos 30^\circ-\sin 45^\circ\sin 30^\circ$
+        - $\sin 45^\circ\cos 30^\circ-\cos 45^\circ\sin 30^\circ$
+        - $\cos 45^\circ\cos 30^\circ+\sin 45^\circ\sin 30^\circ$
+      answer: 4
+      why: [각의 차를 함숫값의 차로 계산했다, 차의 공식과 합의 공식의 부호를 혼동했다, 코사인의 덧셈정리와 사인의 덧셈정리를 혼동했다, 정답]
+    - id: C1
+      phase: 정리
+      role: 전이
+      text: $\tan(\alpha-\beta)=\frac{\sin(\alpha-\beta)}{\cos(\alpha-\beta)}$의 분자와 분모를 $\cos\alpha\cos\beta$로 나누어 탄젠트의 덧셈정리를 만들어 보자. 이를 이용해 그림의 두 직선 $y=2x$와 $y=\frac{1}{3}x$가 이루는 예각의 크기를 구해 보자.
+      kind: 개념적
+      paul: 함의
+      cat: 과정·기능
+      wait: 90
+      mode: 쓰기 후 공유
+      expect: [$\tan(\alpha-\beta)=\frac{\tan\alpha-\tan\beta}{1+\tan\alpha\tan\beta}$이다, 두 직선이 $x$축의 양의 방향과 이루는 각을 $\alpha$와 $\beta$라 하면 $\tan\alpha=2$이고 $\tan\beta=\frac{1}{3}$이다, $\tan(\alpha-\beta)=\frac{2-\frac{1}{3}}{1+\frac{2}{3}}=1$이므로 예각의 크기는 $\frac{\pi}{4}$이다]
+    - id: C2
+      phase: 정리
+      role: 성찰·가치
+      text: 덧셈정리 덕분에 $15^\circ$나 $75^\circ$처럼 특수각이 아닌 각의 삼각함숫값도 정확히 구했다. 이미 아는 것을 조합해 모르는 것을 알아내는 방법이 쓰인 다른 예를 떠올려 보고, 그 가치를 말해 보자.
+      kind: 논쟁적
+      paul: 함의
+      cat: 가치·태도
+      wait: 45
+      mode: 짝 후 지명
+      expect: [특수각의 값만 알아도 합과 차로 다른 각의 값을 정확히 구할 수 있다, 곱셈 공식이나 곱의 미분법처럼 아는 결과를 조합해 새 결과를 얻는 방법은 수학 곳곳에서 쓰인다]
+  ladder:
+    target: B1
+    l1: 그림에서 두 점 P와 Q의 좌표를 찾았니? 지금 어디까지 했는지 말해 보자.
+    l2: 두 점 사이의 거리 공식으로 $\overline{\mathrm{PQ}}^2$을 전개해 보자. $\cos^2\alpha+\sin^2\alpha$는 얼마이니?
+    l3: 삼각형 OPQ에서 $\overline{\mathrm{OP}}=\overline{\mathrm{OQ}}=1$이고 두 변의 끼인각은 $\alpha-\beta$이다. 코사인법칙으로 $\overline{\mathrm{PQ}}^2$을 나타내어 두 식을 같게 놓아 보자.
+    back: 처음 질문으로 돌아가자. 두 식을 비교해 $\cos(\alpha-\beta)$에 대한 식을 이끌어 보자.
+  basic:
+    text: $\sin(\alpha+\beta)=\sin\alpha\cos\beta+\cos\alpha\sin\beta$를 이용해 $\sin 90^\circ$를 $\sin(60^\circ+30^\circ)$로 계산하고, 1이 나오는지 확인해 보자.
+    hints: [$\sin 60^\circ=\frac{\sqrt{3}}{2}$이고 $\cos 30^\circ=\frac{\sqrt{3}}{2}$이다., $\cos 60^\circ=\frac{1}{2}$이고 $\sin 30^\circ=\frac{1}{2}$이다.]
+    expect: $\frac{\sqrt{3}}{2}\times\frac{\sqrt{3}}{2}+\frac{1}{2}\times\frac{1}{2}=1$
+    source: 한국교육과정평가원의 최소 성취수준 보장지도 자료가 나오지 않은 진로 선택 과목이어서, 같은 기관 자료(ORM 2025-11-2)의 미적분Ⅰ 최소 성취 특성 패턴을 본떠 자체 작성
+
+- code: 12미적Ⅱ-02-03
+  title: 삼각함수의 극한과 미분
+  generalization: 각을 라디안으로 잴 때 $\lim_{x\to 0}\frac{\sin x}{x}=1$이며, 이는 단위원에서 넓이를 비교한 부등식 $\sin x<x<\tan x$($0<x<\frac{\pi}{2}$)로 설명된다. 이 극한과 덧셈정리를 도함수의 정의에 적용하면 $(\sin x)'=\cos x$, $(\cos x)'=-\sin x$를 얻는다.
+  problematic: 도함수의 정의와 덧셈정리로 사인함수를 미분하는 과정에서 $\lim_{x\to 0}\frac{\sin x}{x}=1$이 필요한 이유와 각을 라디안으로 재는 까닭을 추론
+  organizer:
+    type: 설명형
+    anchor: 대수의 호도법과 삼각함수의 그래프, 삼각함수의 덧셈정리
+    text: $y=\sin x$의 그래프를 보면 꼭대기에서는 접선이 수평이고 원점 근처에서는 꽤 가파르다. 접선의 기울기를 정확히 구하려고 도함수의 정의에 넣고 덧셈정리로 전개하면 $\frac{\sin h}{h}$의 극한이 나온다. 오늘은 이 극한을 구하고 사인함수와 코사인함수를 미분한다.
+  materials: 공학 도구(극한값 계산, 그래프)
+  guard: [해설 2-2, 고려 2-1, 고려 2-4]
+  questions:
+    - id: A1
+      phase: 도입
+      role: 선행지식 활성화
+      text: 덧셈정리를 이용해 $\sin(x+h)$와 $\cos(x+h)$를 전개해 보자.
+      kind: 사실적
+      paul: 명료화
+      cat: 과정·기능
+      wait: 30
+      mode: 멈춤 후 지명
+      expect: [$\sin(x+h)=\sin x\cos h+\cos x\sin h$이다, $\cos(x+h)=\cos x\cos h-\sin x\sin h$이다]
+    - id: A2
+      phase: 도입
+      role: 예측·인지 갈등
+      text: 각을 라디안으로 재어 $x=0.1,\ 0.01,\ 0.001$일 때 $\frac{\sin x}{x}$의 값을 구해 보자. 계산기를 도(°) 단위로 두고 같은 수를 넣으면 결과가 어떻게 달라질지 예측하고 확인해 보자.
+      kind: 개념적
+      paul: 가정
+      cat: 과정·기능
+      wait: 45
+      mode: 짝 후 지명
+      expect: [라디안일 때 $0.99833,\ 0.99998,\ 0.9999998$쯤으로 1에 가까워진다, 도 단위로 계산하면 $\frac{\pi}{180}=0.01745\cdots$에 가까워진다, 각을 재는 단위에 따라 극한값이 달라진다]
+    - id: B1
+      phase: 전개
+      role: 핵심 탐구
+      text: 그림처럼 반지름이 1이고 중심각이 $x$($0<x<\frac{\pi}{2}$)인 부채꼴 OAP와 점 A에서 원에 그은 접선 위의 점 T를 생각하자. 삼각형 OAP, 부채꼴 OAP, 삼각형 OAT의 넓이를 비교하여 $\lim_{x\to 0}\frac{\sin x}{x}=1$을 설명해 보자.
+      kind: 개념적
+      paul: 근거
+      cat: 지식·이해
+      wait: 90
+      mode: 쓰기 후 공유
+      expect: [세 넓이를 비교하면 $\frac{1}{2}\sin x<\frac{1}{2}x<\frac{1}{2}\tan x$이다, 각 변을 $\frac{1}{2}\sin x$로 나누고 역수를 취하면 $\cos x<\frac{\sin x}{x}<1$이다, $\lim_{x\to 0+}\cos x=1$이므로 우극한은 1이고 $\frac{\sin(-x)}{-x}=\frac{\sin x}{x}$이므로 좌극한도 1이다, 부채꼴의 넓이가 $\frac{1}{2}x$가 되려면 $x$를 라디안으로 재야 한다]
+    - id: B2
+      phase: 전개
+      role: 점진적 분화
+      text: $\lim_{h\to 0}\frac{\cos h-1}{h}=0$임을 분자와 분모에 $\cos h+1$을 곱하여 보이고, 이를 이용해 $(\sin x)'=\cos x$를 도함수의 정의로 이끌어 보자.
+      kind: 개념적
+      paul: 근거
+      cat: 과정·기능
+      wait: 90
+      mode: 쓰기 후 공유
+      expect: [$\frac{\cos h-1}{h}=-\frac{\sin h}{h}\times\frac{\sin h}{\cos h+1}$이므로 극한은 $-1\times 0=0$이다, $\frac{\sin(x+h)-\sin x}{h}=\sin x\times\frac{\cos h-1}{h}+\cos x\times\frac{\sin h}{h}$이다, 극한을 취하면 $(\sin x)'=\cos x$이다]
+    - id: B3
+      phase: 전개
+      role: 점검(hinge)
+      text: $\lim_{x\to 0}\frac{\sin 3x}{x}$의 값은?
+      kind: 사실적
+      paul: 명료화
+      cat: 과정·기능
+      wait: 30
+      mode: 동시 응답
+      options:
+        - $\frac{1}{3}$
+        - $1$
+        - $0$
+        - $3$
+      answer: 4
+      why: [$\frac{\sin 3x}{3x}$로 바꿀 때 곱하는 수를 거꾸로 했다, 각과 분모가 다른데도 극한을 1로 보았다, 분자가 0으로 가므로 극한도 0이라고 생각했다, 정답]
+    - id: C1
+      phase: 정리
+      role: 통합적 조정
+      text: 그림처럼 $y=\sin x$의 그래프에서 여러 점의 접선의 기울기를 읽어 $y=\cos x$의 함숫값과 비교해 보자. $(\cos x)'=-\sin x$도 같은 방법으로 이끌 수 있는지 설명해 보자.
+      kind: 개념적
+      paul: 관점
+      cat: 지식·이해
+      wait: 60
+      mode: 짝 후 지명
+      expect: [접선의 기울기는 $x=0,\ \frac{\pi}{2},\ \pi$에서 각각 $1,\ 0,\ -1$로 $\cos x$의 값과 같다, $\cos(x+h)$를 덧셈정리로 전개하고 두 극한을 쓰면 $(\cos x)'=-\sin x$이다]
+    - id: C2
+      phase: 정리
+      role: 성찰·가치
+      text: $x$가 0에 가까우면 $\sin x\approx x$이다. 물리에서 쓰는 진자의 주기 공식 $T=2\pi\sqrt{\frac{l}{g}}$도 진폭이 작다고 보고 이 근사를 써서 얻은 식이다. 근사를 쓸 때 함께 밝혀야 할 것은 무엇일까?
+      kind: 논쟁적
+      paul: 가정
+      cat: 가치·태도
+      wait: 45
+      mode: 짝 후 지명
+      expect: [각을 라디안으로 재고 충분히 작을 때만 성립한다는 조건을 밝혀야 한다, 진폭이 $30^\circ$이면 실제 주기는 이 공식보다 약 $1.7\%$ 길어지므로 근사에 따른 오차도 함께 생각해야 한다]
+  ladder:
+    target: B1
+    l1: 그림에서 삼각형 OAP와 부채꼴 OAP와 삼각형 OAT를 찾았니? 지금 어디까지 했는지 말해 보자.
+    l2: 반지름이 1이고 중심각이 $x$인 부채꼴의 넓이는 얼마이니? 이 식은 각을 어떤 단위로 잴 때 성립하니?
+    l3: 삼각형 OAP의 높이는 $\sin x$이고 삼각형 OAT의 높이는 $\tan x$이다. 세 넓이를 부등식으로 쓰고 각 변을 $\frac{1}{2}\sin x$로 나누어 보자.
+    back: 처음 질문으로 돌아가자. 넓이의 비교로 $\lim_{x\to 0}\frac{\sin x}{x}=1$을 설명해 보자.
+  basic:
+    text: $y=\sin x+\cos x$를 미분해 보자.
+    hints: [$(\sin x)'=\cos x$이다., $(\cos x)'=-\sin x$이다.]
+    expect: $y'=\cos x-\sin x$
+    source: 한국교육과정평가원의 최소 성취수준 보장지도 자료가 나오지 않은 진로 선택 과목이어서, 같은 기관 자료(ORM 2025-11-2)의 미적분Ⅰ 최소 성취 특성 패턴을 본떠 자체 작성
+
+- code: 12미적Ⅱ-02-04
+  title: 함수의 몫의 미분
+  generalization: 두 함수 $f(x)$, $g(x)$가 미분가능하고 $g(x)\ne 0$이면 $\left\{\frac{f(x)}{g(x)}\right\}'=\frac{f'(x)g(x)-f(x)g'(x)}{\{g(x)\}^2}$이다. 몫의 도함수는 도함수의 몫이 아니며, 이 미분법으로 $y=x^n$($n$은 정수)의 도함수 $nx^{n-1}$과 $(\tan x)'=\sec^2 x$를 구할 수 있다.
+  problematic: 몫의 도함수가 도함수의 몫이 아님을 반례로 확인하고, 도함수의 정의와 곱의 미분법으로 몫의 미분법을 추론
+  organizer:
+    type: 비교형
+    anchor: 미적분Ⅰ의 곱의 미분법
+    text: 미적분Ⅰ에서 곱의 도함수는 $f'g+fg'$으로 도함수의 곱이 아니었다. 그렇다면 몫의 도함수는 도함수의 몫일까? 오늘은 곱의 미분법을 바탕으로 몫의 미분법을 만들고, 탄젠트함수처럼 분수 꼴로 나타나는 함수를 미분한다.
+  materials: 공학 도구(그래프)
+  guard: [고려 2-1, 고려 2-4]
+  questions:
+    - id: A1
+      phase: 도입
+      role: 선행지식 활성화
+      text: 곱의 미분법을 써서 $y=(x^2+1)(x-3)$을 미분해 보자.
+      kind: 사실적
+      paul: 명료화
+      cat: 과정·기능
+      wait: 30
+      mode: 동시 응답
+      expect: [$y'=2x(x-3)+(x^2+1)=3x^2-6x+1$]
+    - id: A2
+      phase: 도입
+      role: 예측·인지 갈등
+      text: ‘$\left(\frac{f}{g}\right)'=\frac{f'}{g'}$’이라고 하자. $f(x)=x^3$, $g(x)=x$로 이 식이 옳은지 확인해 보자.
+      kind: 개념적
+      paul: 가정
+      cat: 지식·이해
+      wait: 30
+      mode: 짝 후 지명
+      expect: [$x\ne 0$일 때 $\frac{x^3}{x}=x^2$이므로 실제 도함수는 $2x$이다, $\frac{f'}{g'}=\frac{3x^2}{1}=3x^2$이므로 이 식은 틀렸다]
+      miss: [몫의 도함수는 도함수의 몫이다]
+    - id: B1
+      phase: 전개
+      role: 핵심 탐구
+      text: 먼저 $\left\{\frac{1}{g(x)}\right\}'=-\frac{g'(x)}{\{g(x)\}^2}$임을 도함수의 정의로 확인하자. 다음으로 $\frac{f}{g}=f\times\frac{1}{g}$에 곱의 미분법을 써서 $\left(\frac{f}{g}\right)'$을 $f$, $g$와 그 도함수로 나타내 보자.
+      kind: 개념적
+      paul: 근거
+      cat: 과정·기능
+      wait: 90
+      mode: 쓰기 후 공유
+      expect: [$\frac{1}{h}\left\{\frac{1}{g(x+h)}-\frac{1}{g(x)}\right\}=-\frac{g(x+h)-g(x)}{h}\times\frac{1}{g(x+h)g(x)}$이므로 극한은 $-\frac{g'(x)}{\{g(x)\}^2}$이다, $\left(\frac{f}{g}\right)'=f'\times\frac{1}{g}+f\times\left(-\frac{g'}{g^2}\right)=\frac{f'g-fg'}{g^2}$이다]
+    - id: B2
+      phase: 전개
+      role: 점진적 분화
+      text: 몫의 미분법으로 $y=\frac{1}{x^3}$과 $y=\tan x$를 미분해 보자. $\frac{1}{x^3}=x^{-3}$으로 보고 $nx^{n-1}$ 꼴을 써도 같은 결과가 나올까?
+      kind: 개념적
+      paul: 관점
+      cat: 과정·기능
+      wait: 60
+      mode: 쓰기 후 공유
+      expect: [$\left(\frac{1}{x^3}\right)'=-\frac{3x^2}{x^6}=-\frac{3}{x^4}$이다, $x^{-3}$에 $nx^{n-1}$을 쓰면 $-3x^{-4}$로 같다, $(\tan x)'=\frac{\cos^2 x+\sin^2 x}{\cos^2 x}=\sec^2 x$이다]
+    - id: B3
+      phase: 전개
+      role: 점검(hinge)
+      text: $y=\frac{x}{x+1}$의 도함수는?
+      kind: 사실적
+      paul: 명료화
+      cat: 과정·기능
+      wait: 45
+      mode: 동시 응답
+      options:
+        - $1$
+        - $-\frac{1}{(x+1)^2}$
+        - $\frac{2x+1}{(x+1)^2}$
+        - $\frac{1}{(x+1)^2}$
+      answer: 4
+      why: [분자와 분모를 각각 미분해 나누었다, 분자의 두 항의 순서를 바꾸어 $fg'-f'g$로 계산했다, 분자의 뺄셈을 덧셈으로 계산했다, 정답]
+    - id: C1
+      phase: 정리
+      role: 일반화
+      text: 몫의 미분법에서 분자의 순서와 빼기, 분모의 제곱이 왜 나타나는지 B1의 과정을 근거로 설명해 보자. 이 미분법을 쓸 때 확인해야 할 조건은 무엇일까?
+      kind: 개념적
+      paul: 개념
+      cat: 지식·이해
+      wait: 60
+      mode: 쓰기 후 공유
+      expect: [$\frac{1}{g}$을 미분하면 $-\frac{g'}{g^2}$이 나오므로 분모가 제곱이 되고 $fg'$ 앞에 빼기가 붙는다, 분모 $g(x)$가 0이 되는 $x$에서는 쓸 수 없다]
+    - id: C2
+      phase: 정리
+      role: 성찰·가치
+      text: 어떤 제품을 $x$개 만드는 데 드는 총비용을 $C(x)$라 하면 한 개당 평균 비용은 $\frac{C(x)}{x}$이다. 평균 비용의 도함수를 구하고 $C'(x)<\frac{C(x)}{x}$일 때 생산량을 늘리면 평균 비용이 어떻게 되는지 해석해 보자. 미분이 이런 판단에 어떤 도움을 줄까?
+      kind: 논쟁적
+      paul: 함의
+      cat: 가치·태도
+      wait: 60
+      mode: 짝 후 지명
+      expect: [$\left\{\frac{C(x)}{x}\right\}'=\frac{xC'(x)-C(x)}{x^2}=\frac{1}{x}\left\{C'(x)-\frac{C(x)}{x}\right\}$이다, $C'(x)<\frac{C(x)}{x}$이면 도함수가 음수이므로 생산량을 늘리면 평균 비용이 줄어든다, 생산량에 따른 비용의 변화율과 평균 비용을 비교해 생산량을 정하는 근거가 된다]
+  ladder:
+    target: B1
+    l1: $\frac{1}{g(x)}$의 도함수를 정의로 쓰기 시작했니? 지금 어디까지 했는지 말해 보자.
+    l2: $\frac{1}{g(x+h)}-\frac{1}{g(x)}$을 통분하면 분자는 무엇이 되니?
+    l3: $\frac{g(x+h)-g(x)}{h}$는 $g'(x)$로 수렴하고 $g(x+h)$는 $g(x)$로 수렴한다. 이를 이용해 극한을 구한 뒤 $\frac{f}{g}=f\times\frac{1}{g}$에 곱의 미분법을 써 보자.
+    back: 처음 질문으로 돌아가자. $\left(\frac{f}{g}\right)'$을 $f$, $g$와 그 도함수로 나타내 보자.
+  basic:
+    text: 몫의 미분법으로 $y=\frac{1}{x}$을 미분해 보자.
+    hints: [분자 1의 도함수는 0이고 분모 $x$의 도함수는 1이다., $\frac{f'g-fg'}{g^2}$에 넣는다.]
+    expect: $y'=\frac{0\times x-1\times 1}{x^2}=-\frac{1}{x^2}$
+    source: 한국교육과정평가원의 최소 성취수준 보장지도 자료가 나오지 않은 진로 선택 과목이어서, 같은 기관 자료(ORM 2025-11-2)의 미적분Ⅰ 최소 성취 특성 패턴을 본떠 자체 작성

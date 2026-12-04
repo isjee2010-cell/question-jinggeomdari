@@ -1,0 +1,299 @@
+# 미적분Ⅱ (3) 적분법 — 여러 가지 함수의 적분법 (03-01 ~ 03-03)
+- code: 12미적Ⅱ-03-01
+  title: 여러 가지 함수의 부정적분과 정적분
+  generalization: 미분 공식을 거꾸로 읽으면 부정적분을 얻는다. $\int x^a\,dx=\frac{1}{a+1}x^{a+1}+C$($a\ne -1$인 실수), $\int\frac{1}{x}\,dx=\ln|x|+C$, $\int e^x\,dx=e^x+C$, $\int a^x\,dx=\frac{a^x}{\ln a}+C$, $\int\sin x\,dx=-\cos x+C$, $\int\cos x\,dx=\sin x+C$, $\int\sec^2 x\,dx=\tan x+C$이며, 정적분은 부정적분 하나를 찾아 그 함숫값의 차로 구한다.
+  problematic: 미분과 적분이 서로 역연산임을 바탕으로 여러 가지 함수의 미분 공식을 거꾸로 읽어 부정적분 공식을 추론하고, $\frac{1}{x}$의 부정적분이 $\ln|x|$인 이유를 탐구
+  organizer:
+    type: 비교형
+    anchor: 미적분Ⅰ의 다항함수의 부정적분과 정적분, 여러 가지 함수의 미분
+    text: 미적분Ⅰ에서는 $\int x^n\,dx=\frac{1}{n+1}x^{n+1}+C$를 음이 아닌 정수 $n$에 대해서만 썼다. 이제는 지수함수, 로그함수, 삼각함수와 실수 지수의 거듭제곱까지 미분할 수 있다. 미분 공식을 거꾸로 읽으면 어떤 적분 공식을 얻을까? 그런데 지수가 $-1$이면 이 공식의 분모가 0이 된다.
+  materials: 미분 공식 정리표, 공학 도구(그래프)
+  guard: [고려 3-2, 고려 3-5]
+  questions:
+    - id: A1
+      phase: 도입
+      role: 선행지식 활성화
+      text: 미적분Ⅰ에서 부정적분 $\int f(x)\,dx=F(x)+C$는 어떤 뜻이었는지 말하고, $\int 3x^2\,dx$를 구해 보자.
+      kind: 사실적
+      paul: 개념
+      cat: 지식·이해
+      wait: 20
+      mode: 멈춤 후 지명
+      expect: [$F'(x)=f(x)$인 함수 $F(x)$에 적분상수 $C$를 더한 것이다, $\int 3x^2\,dx=x^3+C$이다]
+    - id: A2
+      phase: 도입
+      role: 예측·인지 갈등
+      text: $\int x^a\,dx=\frac{1}{a+1}x^{a+1}+C$에 $a=\frac{1}{2}$과 $a=-1$을 넣어 보자. 어떤 경우에 이 공식을 쓸 수 없고, 그때 $\int\frac{1}{x}\,dx$는 무엇일지 예측해 보자.
+      kind: 개념적
+      paul: 가정
+      cat: 지식·이해
+      wait: 45
+      mode: 짝 후 지명
+      expect: [$a=\frac{1}{2}$이면 $\frac{2}{3}x^{\frac{3}{2}}+C$이다, $a=-1$이면 분모가 0이 되어 공식을 쓸 수 없다, $(\ln x)'=\frac{1}{x}$이었으므로 $\ln x$와 관계가 있을 것이다]
+    - id: B1
+      phase: 전개
+      role: 핵심 탐구
+      text: 여러 가지 함수의 미분 공식을 거꾸로 읽어 $\int e^x\,dx$, $\int 2^x\,dx$, $\int\sin x\,dx$, $\int\cos x\,dx$, $\int\sec^2 x\,dx$를 구해 보자. 구한 결과가 맞는지 확인하는 방법도 말해 보자.
+      kind: 개념적
+      paul: 근거
+      cat: 과정·기능
+      wait: 60
+      mode: 쓰기 후 공유
+      expect: [$\int e^x\,dx=e^x+C$이고 $\int 2^x\,dx=\frac{2^x}{\ln 2}+C$이다, $\int\sin x\,dx=-\cos x+C$이고 $\int\cos x\,dx=\sin x+C$이다, $\int\sec^2 x\,dx=\tan x+C$이다, 구한 함수를 미분하여 적분하기 전의 함수가 나오는지 확인한다]
+    - id: B2
+      phase: 전개
+      role: 점진적 분화
+      text: ‘$\int\frac{1}{x}\,dx=\ln x+C$’라고 하면 $x<0$에서 문제가 생긴다. $x<0$일 때 $\{\ln(-x)\}'$을 이용해 $\int\frac{1}{x}\,dx=\ln|x|+C$임을 설명해 보자.
+      kind: 개념적
+      paul: 가정
+      cat: 지식·이해
+      wait: 45
+      mode: 짝 후 지명
+      expect: [$x<0$이면 $\ln x$가 정의되지 않는다, $x<0$에서 $\{\ln(-x)\}'=\frac{-1}{-x}=\frac{1}{x}$이다, 두 경우를 합하면 $\int\frac{1}{x}\,dx=\ln|x|+C$이다]
+      miss: [$\int\frac{1}{x}\,dx=\ln x+C$는 $x\ne 0$인 모든 $x$에서 성립한다]
+    - id: B3
+      phase: 전개
+      role: 점검(hinge)
+      text: $\int\sin x\,dx$는?
+      kind: 사실적
+      paul: 명료화
+      cat: 지식·이해
+      wait: 30
+      mode: 동시 응답
+      options:
+        - $\cos x+C$
+        - $\frac{1}{2}\sin^2 x+C$
+        - $x\sin x+C$
+        - $-\cos x+C$
+      answer: 4
+      why: [$(\cos x)'=-\sin x$에서 부호를 놓쳤다, $\sin x$를 거듭제곱처럼 보고 적분했다, $\sin x$를 상수처럼 보고 $x$를 곱했다, 정답]
+    - id: C1
+      phase: 정리
+      role: 일반화
+      text: 정적분 $\int_0^{\pi}\sin x\,dx$와 $\int_1^e\frac{1}{x}\,dx$를 구하고 그림의 넓이와 비교해 보자. 정적분을 부정적분의 함숫값의 차로 구하는 방법이 이 함수들에도 그대로 쓰이는 이유는 무엇일까?
+      kind: 개념적
+      paul: 근거
+      cat: 과정·기능
+      wait: 60
+      mode: 쓰기 후 공유
+      expect: [$\int_0^{\pi}\sin x\,dx=[-\cos x]_0^{\pi}=2$이다, $\int_1^e\frac{1}{x}\,dx=[\ln x]_1^e=1$이다, 연속함수이면 부정적분 하나를 찾아 함숫값의 차로 정적분을 구할 수 있으므로 함수의 종류와 관계없이 쓸 수 있다]
+    - id: C2
+      phase: 정리
+      role: 성찰·가치
+      text: 미분 공식을 거꾸로 읽어 적분 공식을 만들었고, 미분하여 결과를 검산할 수 있었다. 어떤 연산과 그 역연산을 함께 알 때 좋은 점은 무엇일까? 수학 밖에서도 비슷한 예가 있을까?
+      kind: 논쟁적
+      paul: 함의
+      cat: 가치·태도
+      wait: 45
+      mode: 짝 후 지명
+      expect: [역연산으로 결과가 맞는지 스스로 확인할 수 있다, 암호를 만들고 푸는 일처럼 서로 되돌리는 관계를 알면 문제를 양쪽에서 볼 수 있다]
+  ladder:
+    target: B1
+    l1: 미분하여 $e^x$가 되는 함수를 떠올려 보았니? 지금 어디까지 했는지 말해 보자.
+    l2: $(\sin x)'=\cos x$이고 $(\cos x)'=-\sin x$였다. 미분하여 $\sin x$가 되는 함수는 무엇이니?
+    l3: $(2^x)'=2^x\ln 2$였다. 양변을 $\ln 2$로 나누면 미분하여 $2^x$가 되는 함수를 찾을 수 있다. 같은 방법으로 $(\tan x)'=\sec^2 x$도 거꾸로 읽어 보자.
+    back: 처음 질문으로 돌아가자. 다섯 개의 부정적분을 구하고 확인하는 방법을 말해 보자.
+  basic:
+    text: $\int(e^x+\cos x)\,dx$를 구해 보자.
+    hints: [$\int e^x\,dx=e^x+C$이다., 미분하여 $\cos x$가 되는 함수는 $\sin x$이다.]
+    expect: $e^x+\sin x+C$
+    source: 한국교육과정평가원의 최소 성취수준 보장지도 자료가 나오지 않은 진로 선택 과목이어서, 같은 기관 자료(ORM 2025-11-2)의 미적분Ⅰ 최소 성취 특성 패턴을 본떠 자체 작성
+
+- code: 12미적Ⅱ-03-02
+  title: 치환적분법
+  generalization: $x=g(t)$로 치환하면 $\int f(x)\,dx=\int f(g(t))g'(t)\,dt$이다. 피적분함수에서 어떤 함수 $g(x)$와 그 도함수 $g'(x)$가 곱해진 꼴을 찾아 $g(x)=t$로 놓으면 간단한 적분으로 바뀌며, 특히 $\int\frac{f'(x)}{f(x)}\,dx=\ln|f(x)|+C$이다. 정적분에서 치환할 때는 적분 구간도 새 변수의 범위로 바꾼다.
+  problematic: 합성함수의 미분법을 거꾸로 읽어 치환적분법을 추론하고, 치환할 식을 고르는 기준과 정적분에서 적분 구간을 바꾸는 이유를 탐구
+  organizer:
+    type: 설명형
+    anchor: 합성함수의 미분법, 여러 가지 함수의 부정적분
+    text: $\{(x^2+1)^5\}'=5(x^2+1)^4\times 2x$이다. 그렇다면 $\int 2x(x^2+1)^4\,dx$는 무엇일까? 전개하면 9차 다항식이 되어 계산이 길다. 오늘은 합성함수의 미분법을 거꾸로 읽어 복잡한 적분을 간단한 적분으로 바꾸는 치환적분법을 배운다.
+  materials: 공학 도구(그래프)
+  guard: [고려 3-1, 고려 3-2, 고려 3-5]
+  questions:
+    - id: A1
+      phase: 도입
+      role: 선행지식 활성화
+      text: $\{(x^2+1)^5\}'$을 합성함수의 미분법으로 구해 보자.
+      kind: 사실적
+      paul: 명료화
+      cat: 과정·기능
+      wait: 20
+      mode: 동시 응답
+      expect: [$5(x^2+1)^4\times 2x=10x(x^2+1)^4$이다]
+    - id: A2
+      phase: 도입
+      role: 예측·인지 갈등
+      text: A1의 결과를 이용하면 $\int 2x(x^2+1)^4\,dx$를 전개하지 않고 구할 수 있을까? 답을 예측하고 미분하여 확인해 보자.
+      kind: 개념적
+      paul: 가정
+      cat: 과정·기능
+      wait: 45
+      mode: 짝 후 지명
+      expect: [$\frac{1}{5}(x^2+1)^5+C$일 것이다, 미분하면 $(x^2+1)^4\times 2x$가 되어 맞다]
+    - id: B1
+      phase: 전개
+      role: 핵심 탐구
+      text: $\int 2x(x^2+1)^4\,dx$에서 $x^2+1=t$로 놓으면 $\frac{dt}{dx}=2x$이다. 이를 이용해 적분을 $t$에 대한 적분으로 바꾸어 구하고, 이 방법이 합성함수의 미분법과 어떤 관계인지 설명해 보자.
+      kind: 개념적
+      paul: 근거
+      cat: 과정·기능
+      wait: 60
+      mode: 쓰기 후 공유
+      expect: [$2x\,dx=dt$이므로 $\int t^4\,dt=\frac{1}{5}t^5+C=\frac{1}{5}(x^2+1)^5+C$이다, $\{F(g(x))\}'=F'(g(x))g'(x)$를 거꾸로 읽은 것이다, 피적분함수에서 속의 함수와 그 도함수가 곱해진 꼴을 찾아야 한다]
+    - id: B2
+      phase: 전개
+      role: 점진적 분화
+      text: $\int\frac{2x}{x^2+1}\,dx$와 $\int\tan x\,dx$를 치환적분법으로 구해 보자. 두 적분에서 공통으로 보이는 꼴은 무엇일까?
+      kind: 개념적
+      paul: 관점
+      cat: 과정·기능
+      wait: 60
+      mode: 쓰기 후 공유
+      expect: [$x^2+1=t$로 놓으면 $\int\frac{1}{t}\,dt=\ln(x^2+1)+C$이다, $\tan x=\frac{\sin x}{\cos x}$이고 $\cos x=t$로 놓으면 $-\int\frac{1}{t}\,dt=-\ln|\cos x|+C$이다, 분자가 분모의 도함수인 꼴이어서 $\int\frac{f'(x)}{f(x)}\,dx=\ln|f(x)|+C$이다]
+    - id: B3
+      phase: 전개
+      role: 점검(hinge)
+      text: $\int_0^2 xe^{x^2}\,dx$에서 $x^2=t$로 치환한 식으로 옳은 것은?
+      kind: 사실적
+      paul: 명료화
+      cat: 과정·기능
+      wait: 45
+      mode: 동시 응답
+      options:
+        - $\int_0^2 e^t\,dt$
+        - $\frac{1}{2}\int_0^2 e^t\,dt$
+        - $\int_0^4 e^t\,dt$
+        - $\frac{1}{2}\int_0^4 e^t\,dt$
+      answer: 4
+      why: [적분 구간과 $dx$를 모두 바꾸지 않았다, $x\,dx=\frac{1}{2}dt$는 반영했지만 적분 구간을 바꾸지 않았다, 적분 구간은 바꾸었지만 $x\,dx=\frac{1}{2}dt$를 반영하지 않았다, 정답]
+    - id: C1
+      phase: 정리
+      role: 일반화
+      text: 정적분 $\int_0^1 2x(x^2+1)^4\,dx$를 두 가지 방법으로 구해 보자. 치환한 뒤 적분 구간을 바꾸는 방법과 $x$로 되돌린 뒤 대입하는 방법의 결과를 비교하고, 치환적분법의 절차를 정리해 보자.
+      kind: 개념적
+      paul: 개념
+      cat: 과정·기능
+      wait: 60
+      mode: 쓰기 후 공유
+      expect: [$x$가 0부터 1까지 변하면 $t$는 1부터 2까지 변하므로 $\int_1^2 t^4\,dt=\frac{31}{5}$이다, $\left[\frac{1}{5}(x^2+1)^5\right]_0^1=\frac{32-1}{5}=\frac{31}{5}$로 같다, 치환할 식을 정하고 $dx$와 적분 구간을 새 변수로 바꾸어 적분한다]
+    - id: C2
+      phase: 정리
+      role: 성찰·가치
+      text: $\int e^{x^2}\,dx$는 치환으로 구할 수 없고, 그 부정적분은 지금까지 배운 함수들로는 나타낼 수 없다고 알려져 있다. 모든 함수를 공식으로 적분할 수는 없다는 사실에서 무엇을 생각할 수 있을까? 그럴 때 정적분의 값은 어떻게 구할 수 있을지도 말해 보자.
+      kind: 논쟁적
+      paul: 함의
+      cat: 가치·태도
+      wait: 45
+      mode: 짝 후 지명
+      expect: [공식이 없는 적분도 있다는 것을 알면 방법의 한계를 인정하고 다른 방법을 찾게 된다, 넓이를 잘게 나누어 더하는 방법으로 정적분의 근삿값을 구할 수 있다]
+  ladder:
+    target: B1
+    l1: $x^2+1=t$로 놓았니? 지금 어디까지 했는지 말해 보자.
+    l2: $\frac{dt}{dx}=2x$이다. 그러면 $2x\,dx$는 무엇으로 바꿀 수 있니?
+    l3: 적분이 $\int t^4\,dt$로 바뀐다. 이것을 적분한 뒤 $t$에 $x^2+1$을 다시 넣어 보자.
+    back: 처음 질문으로 돌아가자. 치환하여 적분을 구하고 합성함수의 미분법과의 관계를 설명해 보자.
+  basic:
+    text: $2x+1=t$로 놓아 $\int(2x+1)^3\,dx$를 구해 보자.
+    hints: [$\frac{dt}{dx}=2$이므로 $dx=\frac{1}{2}dt$이다., $\frac{1}{2}\int t^3\,dt$를 구한 뒤 $t$에 $2x+1$을 넣는다.]
+    expect: $\frac{1}{8}(2x+1)^4+C$
+    source: 한국교육과정평가원의 최소 성취수준 보장지도 자료가 나오지 않은 진로 선택 과목이어서, 같은 기관 자료(ORM 2025-11-2)의 미적분Ⅰ 최소 성취 특성 패턴을 본떠 자체 작성
+
+- code: 12미적Ⅱ-03-03
+  title: 부분적분법
+  generalization: 두 함수 $f(x)$, $g(x)$가 미분가능할 때 $\int f(x)g'(x)\,dx=f(x)g(x)-\int f'(x)g(x)\,dx$이다. 이는 곱의 미분법을 거꾸로 읽은 것으로, 미분하면 간단해지는 함수를 $f(x)$로, 적분하기 쉬운 함수를 $g'(x)$로 고르면 적분이 쉬워진다. $\int\ln x\,dx=x\ln x-x+C$처럼 함수 하나도 $1$과의 곱으로 보아 적용할 수 있다.
+  problematic: 곱의 미분법을 거꾸로 읽어 부분적분법을 추론하고, 어떤 함수를 미분하고 어떤 함수를 적분할지 고르는 기준을 탐구
+  organizer:
+    type: 비교형
+    anchor: 곱의 미분법, 치환적분법
+    text: $\int xe^x\,dx$는 치환으로 풀리지 않는다. $x$와 $e^x$가 곱해져 있지만 한쪽이 다른 쪽의 도함수인 꼴이 아니기 때문이다. 치환적분법이 합성함수의 미분법을 거꾸로 읽은 것이었다면, 곱의 미분법을 거꾸로 읽으면 어떤 적분법이 나올까?
+  materials: 곱의 미분법 정리표
+  guard: [고려 3-1, 고려 3-2, 고려 3-5]
+  questions:
+    - id: A1
+      phase: 도입
+      role: 선행지식 활성화
+      text: 곱의 미분법으로 $(xe^x)'$을 구해 보자.
+      kind: 사실적
+      paul: 명료화
+      cat: 과정·기능
+      wait: 20
+      mode: 동시 응답
+      expect: [$(xe^x)'=e^x+xe^x$이다]
+    - id: A2
+      phase: 도입
+      role: 예측·인지 갈등
+      text: A1의 결과를 $xe^x=(xe^x)'-e^x$로 고쳐 쓰면 $\int xe^x\,dx$를 구할 수 있을까? 예측하고 미분하여 확인해 보자.
+      kind: 개념적
+      paul: 가정
+      cat: 과정·기능
+      wait: 45
+      mode: 짝 후 지명
+      expect: [양변을 적분하면 $\int xe^x\,dx=xe^x-e^x+C$이다, 미분하면 $e^x+xe^x-e^x=xe^x$이므로 맞다]
+    - id: B1
+      phase: 전개
+      role: 핵심 탐구
+      text: 곱의 미분법 $\{f(x)g(x)\}'=f'(x)g(x)+f(x)g'(x)$의 양변을 적분하여 $\int f(x)g'(x)\,dx$에 대한 식을 이끌어 보자. 이를 $\int xe^x\,dx$에 쓸 때 $f(x)$와 $g'(x)$를 무엇으로 정해야 할까?
+      kind: 개념적
+      paul: 근거
+      cat: 과정·기능
+      wait: 60
+      mode: 쓰기 후 공유
+      expect: [$f(x)g(x)=\int f'(x)g(x)\,dx+\int f(x)g'(x)\,dx$이므로 $\int f(x)g'(x)\,dx=f(x)g(x)-\int f'(x)g(x)\,dx$이다, $f(x)=x$이고 $g'(x)=e^x$로 정하면 $\int xe^x\,dx=xe^x-\int e^x\,dx=xe^x-e^x+C$이다]
+    - id: B2
+      phase: 전개
+      role: 점진적 분화
+      text: $\int xe^x\,dx$에서 거꾸로 $f(x)=e^x$, $g'(x)=x$로 정하면 어떻게 될까? 또 $\int\ln x\,dx$는 무엇을 $f(x)$와 $g'(x)$로 정해야 구할 수 있을까?
+      kind: 개념적
+      paul: 관점
+      cat: 과정·기능
+      wait: 60
+      mode: 쓰기 후 공유
+      expect: [$\int xe^x\,dx=\frac{1}{2}x^2e^x-\int\frac{1}{2}x^2e^x\,dx$가 되어 더 복잡해진다, 미분하면 간단해지는 함수를 $f(x)$로 정해야 한다, $f(x)=\ln x$이고 $g'(x)=1$로 정하면 $\int\ln x\,dx=x\ln x-\int 1\,dx=x\ln x-x+C$이다]
+      miss: [어느 함수를 $f(x)$로 정해도 적분은 같은 정도로 간단해진다]
+    - id: B3
+      phase: 전개
+      role: 점검(hinge)
+      text: $\int x\cos x\,dx$는?
+      kind: 사실적
+      paul: 명료화
+      cat: 과정·기능
+      wait: 45
+      mode: 동시 응답
+      options:
+        - $x\sin x+C$
+        - $\frac{1}{2}x^2\sin x+C$
+        - $x\sin x-\cos x+C$
+        - $x\sin x+\cos x+C$
+      answer: 4
+      why: [$f(x)g(x)$만 쓰고 $\int f'(x)g(x)\,dx$를 빠뜨렸다, 두 함수를 각각 적분하여 곱했다, $\int\sin x\,dx$의 부호를 잘못 계산했다, 정답]
+    - id: C1
+      phase: 정리
+      role: 통합적 조정
+      text: 치환적분법과 부분적분법이 각각 어떤 미분법에서 나왔는지 비교하고, 적분하려는 함수를 보고 둘 가운데 어느 방법을 쓸지 정하는 기준을 정리해 보자.
+      kind: 개념적
+      paul: 관점
+      cat: 지식·이해
+      wait: 60
+      mode: 쓰기 후 공유
+      expect: [치환적분법은 합성함수의 미분법을 거꾸로 읽은 것이고 부분적분법은 곱의 미분법을 거꾸로 읽은 것이다, 속의 함수와 그 도함수가 곱해진 꼴이면 치환적분법을 쓴다, 서로 관계없는 두 함수가 곱해져 있고 한쪽이 미분하면 간단해지면 부분적분법을 쓴다]
+    - id: C2
+      phase: 정리
+      role: 성찰·가치
+      text: B2에서 $f(x)$와 $g'(x)$를 반대로 고르면 적분이 오히려 복잡해졌다. 문제를 풀다가 막혔을 때 방법을 바꾸어 다시 시도하는 태도가 왜 중요한지 자신의 경험과 연결해 말해 보자.
+      kind: 논쟁적
+      paul: 함의
+      cat: 가치·태도
+      wait: 45
+      mode: 짝 후 지명
+      expect: [처음 고른 방법이 늘 맞는 것은 아니므로 결과를 보고 다른 선택을 시도해야 한다, 막힌 과정에서 어떤 선택이 문제였는지 돌아보면 다음에 더 나은 전략을 고를 수 있다]
+  ladder:
+    target: B1
+    l1: 곱의 미분법의 양변을 적분해 보았니? 지금 어디까지 했는지 말해 보자.
+    l2: $\int\{f(x)g(x)\}'\,dx$는 무엇이니? 오른쪽의 두 항도 각각 적분한 꼴로 써 보자.
+    l3: 그 식을 $\int f(x)g'(x)\,dx$에 대하여 정리하면 된다. $\int xe^x\,dx$에서는 미분하면 1이 되는 $x$를 $f(x)$로 골라 보자.
+    back: 처음 질문으로 돌아가자. 부분적분법의 식을 이끌고 $\int xe^x\,dx$를 구해 보자.
+  basic:
+    text: $\int xe^x\,dx=xe^x-\int e^x\,dx$를 완성해 보자.
+    hints: [$\int e^x\,dx=e^x+C$이다., 앞의 $xe^x$에서 $e^x$를 뺀다.]
+    expect: $xe^x-e^x+C$
+    source: 한국교육과정평가원의 최소 성취수준 보장지도 자료가 나오지 않은 진로 선택 과목이어서, 같은 기관 자료(ORM 2025-11-2)의 미적분Ⅰ 최소 성취 특성 패턴을 본떠 자체 작성
